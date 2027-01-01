@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+#
+# The documentation website: GitHub Pages builds it from this folder.
+# The theme is one GitHub includes, so nothing is downloaded from others.
+title: Lyemna Controller
+description: A touch-screen CNC controller for LinuxCNC
+theme: jekyll-theme-cayman
+show_downloads: false
+
+# Stays in the repository, not on the website.
+exclude:
+  - web-simulator.md
