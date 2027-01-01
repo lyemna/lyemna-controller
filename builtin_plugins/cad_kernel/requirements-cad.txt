@@ -1,0 +1,28 @@
+# The optional CAD kernel (OpenCASCADE, through the OCP bindings), for the
+# part designer's 3D model and STEP export. It runs in its own venv and
+# process (.venv-cad, tools/setup_cad_kernel.py), never in the app's Python:
+# OCP needs exactly VTK 9.6.2, and the app uses another VTK.
+#
+# Install with hashes and without dependencies, so nothing unpinned comes in:
+#   python -m pip install --no-deps --require-hashes -r requirements-cad.txt
+#
+# Licences: OCP Apache-2.0, OpenCASCADE LGPL-2.1 with the OCCT exception
+# (unmodified, loaded as a separate library), VTK BSD-3-Clause.
+# VTK is only needed because OCP's package start-up adds VTK's DLL folder;
+# its own dependencies (matplotlib) are not needed and not installed.
+# Hashes: Windows x64 (Python 3.12), Linux x86_64 and aarch64 (3.11, 3.13).
+
+cadquery-ocp==8.0.1.1.0 \
+    --hash=sha256:0826714b3799d2b43fc0d2c6853a6921dfbc3b2a090ab8c98e9c8f08530c315d \
+    --hash=sha256:7eac676b3970073ba2c0e799fe98cc65a8cf9c435eb51121dbb1172731d4ba5b \
+    --hash=sha256:8b1e9c0acb8767193648577197e66790fe0f32e806d63ffcf73e55cf885bcf40 \
+    --hash=sha256:b5451d563fa89c772f7289c1756dbb85de3d912849e24ab64efd550f4ded1650 \
+    --hash=sha256:f71c252b6ef475ed9fc52e3b582b06aff3f9c744fdf9f367eb3a739678b2ddaf
+cadquery-ocp-proxy==8.0.1.1.0 \
+    --hash=sha256:98c71bb60cfb651afe179b134ab88580fd75384fce0cc6d633f727002cd18abd
+vtk==9.6.2 \
+    --hash=sha256:83b4af00b31395a13acb20e26a42ee097b85e41a0a087be2340d3749cb58250f \
+    --hash=sha256:fb85c7fbad59209a08e428479defbdf96f974a9f39d4212960fb1a24a919613c \
+    --hash=sha256:35e1e9ffb6457f16c37d0e025f7db8619961dffc3e9a85a8e5d358d5099c277c \
+    --hash=sha256:0fd9fa3f851192619ac0cec05591ab88adbed67ba063903297d2bb40b457bd00 \
+    --hash=sha256:e640839fa24fc7c2153387d535527cfcd7d270e17e0d47f00fefd80b3b043577

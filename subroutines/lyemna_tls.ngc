@@ -1,0 +1,83 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna tool length sensor (TLS) - measures the tool in the spindle.
+;   #1 0 = measure: length = trip Z - sensor reference Z; written to the
+;          tool table (G10 L1). Needs a calibrated sensor.
+;      1 = calibrate: #2 = known length (gauge line to tip) of the tool in
+;          the spindle; sensor reference Z = trip Z - #2, reported to the
+;          UI (TLS|op=calibrated), which saves it. The tool gets length #2.
+; Settings: lyemna_tls_settings.ngc, written by the UI (Settings > TLS).
+; Moves to and from the sensor are G53 (machine coordinates); the touches
+; are work coordinates with the tool length offset off (G49), converted
+; with the active G5x + G92 Z offsets. Also called by lyemna_m6.ngc
+; (Measure after tool change).
+; M5/M9 come before M73, so the modal state it puts back on return (units,
+; distance mode, feed, G43/G49...) has the spindle and coolant off. With
+; G43 on before, the G43 below makes the new length active; with G49 it
+; stays off (the program's own G43 after M6 picks it up).
+
+o<lyemna_tls> sub
+  o<lyemna_tls_settings> call
+  #<mode> = #1
+  #<tool> = #5400
+  o100 if [#<mode> NE 0 AND #<mode> NE 1]
+    (abort, TLS: bad mode - 0 measure, 1 calibrate)
+  o100 endif
+  o101 if [#<tool> LE 0]
+    (abort, TLS: no tool in the spindle)
+  o101 endif
+  o102 if [#<mode> EQ 0 AND #<_tls_calibrated> EQ 0]
+    (abort, TLS: calibrate the sensor first - Settings > TLS)
+  o102 endif
+  o103 if [#<mode> EQ 1 AND [#2 LE 0 OR #2 GT #<_tls_max_length>]]
+    (abort, TLS: known tool length must be above 0 and at most the longest tool)
+  o103 endif
+  o104 if [#<_tls_slow_feed> GE #<_tls_fast_feed> OR #<_tls_z_start> GT #<_tls_z_safe>]
+    (abort, TLS: invalid settings - check them in Settings > TLS)
+  o104 endif
+
+  ; The UI draws the tool's trace in the TLS colour until op=end; M66 makes
+  ; the moves before this one finish first (see lyemna_m6.ngc).
+  M66 E0 L0
+  (DEBUG, TLS|op=start)
+
+  ; Never touch the sensor with the spindle turning or coolant on.
+  M5
+  M9
+  M73
+  G21 G90 G94 G40 G49
+  G53 G0 Z#<_tls_z_safe>
+  G53 G0 X#<_tls_sensor_x> Y#<_tls_sensor_y>
+  G53 G0 Z#<_tls_z_start>
+
+  ; Work Z = machine Z - (G5x Z + G92 Z) with G49.
+  #<zoff> = [#[5203 + #5220 * 20] + #5213 * #5210]
+  G38.2 Z[#<_tls_z_start> - #<_tls_search_distance> - #<zoff>] F#<_tls_fast_feed>
+  #<fast_trip> = #5063
+  G1 Z[#<fast_trip> + #<_tls_latch_distance>] F#<_tls_fast_feed>
+  G38.2 Z[#<fast_trip> - #<_tls_latch_distance>] F#<_tls_slow_feed>
+  #<trip> = [#5063 + #<zoff>]
+  G1 Z[#5063 + #<_tls_latch_distance>] F#<_tls_fast_feed>
+  G53 G0 Z#<_tls_z_safe>
+  M66 E0 L0
+  (DEBUG, TLS|op=end)
+
+  o110 if [#<mode> EQ 1]
+    #<length> = #2
+    #<sensor_z> = [#<trip> - #<length>]
+  o110 else
+    #<length> = [#<trip> - #<_tls_sensor_z>]
+    o111 if [#<length> LE 0 OR #<length> GT #<_tls_max_length>]
+      (abort, TLS: measured length out of range - recalibrate the sensor or check Longest tool)
+    o111 endif
+  o110 endif
+
+  G10 L1 P#<tool> Z#<length>
+  G43 H#<tool>
+  o120 if [#<mode> EQ 1]
+    (DEBUG, TLS|op=calibrated|tool=#<tool>|length=#<length>|sensor_z=#<sensor_z>)
+  o120 else
+    (DEBUG, TLS|op=measured|tool=#<tool>|length=#<length>)
+  o120 endif
+o<lyemna_tls> endsub
+M2

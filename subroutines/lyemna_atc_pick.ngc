@@ -1,0 +1,33 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - take tool #2 out of rack pocket #1 (spindle empty, which
+; lyemna_m6.ngc / the drop / the manual change have checked by then).
+; From Safe Z: over the pocket, down to the slow zone, open the drawbar
+; there and check it opened (a closed drawbar would hit the holder), feed
+; onto the holder with the dedust air on, close the drawbar and check the
+; tool is clamped - still in the pocket, so an empty pocket or a loose
+; holder stops here - then slide out of the fork (fork racks) and rise.
+
+o<lyemna_atc_pick> sub
+  #<x> = [#<_atc_p1_x> + [#1 - 1] * #<_atc_pitch_x>]
+  #<y> = [#<_atc_p1_y> + [#1 - 1] * #<_atc_pitch_y>]
+  G53 G0 Z#<_atc_z_safe>
+  G53 G0 X#<x> Y#<y>
+  G53 G0 Z[#<_atc_z_engage> + #<_atc_z_clear>]
+  o<lyemna_atc_clamp> call [0]
+  o<lyemna_atc_check> call [1] [4] [#2] [#1]
+  o100 if [#<_atc_use_dedust> NE 0]
+    M62 P#<_atc_dedust_output>
+  o100 endif
+  G53 G1 Z#<_atc_z_engage> F#<_atc_engage_feed>
+  o110 if [#<_atc_use_dedust> NE 0]
+    M63 P#<_atc_dedust_output>
+  o110 endif
+  o<lyemna_atc_clamp> call [1]
+  o<lyemna_atc_check> call [2] [5] [#2] [#1]
+  o120 if [#<_atc_slide_y> NE 0]
+    G53 G1 Y[#<y> + #<_atc_slide_y>] F#<_atc_engage_feed>
+  o120 endif
+  G53 G0 Z#<_atc_z_safe>
+o<lyemna_atc_pick> endsub
+M2

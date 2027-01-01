@@ -1,0 +1,26 @@
+# estop_chain.hal: made on the Lyemna HAL node page.
+# A complete HAL file: it loads what its nodes need. To use it, name it
+# in the ini's [HAL] section in place of EL7_machine.hal:
+#   HALFILE = estop_chain.hal
+
+# --- loaded for the nodes below (kept by the HAL node page) ---
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_dio=6
+loadusr -W lcec_conf ethercat-conf.xml
+loadrt lcec
+
+addf lcec.read-all            servo-thread
+addf motion-command-handler   servo-thread
+addf motion-controller        servo-thread
+addf lcec.write-all           servo-thread
+# --- end of the loaded part ---
+
+# --- added on the HAL node page ---
+loadrt and2 count=2
+addf and2.0 servo-thread
+addf and2.1 servo-thread
+net estop-chain-ok lcec.0.5.din-6 => and2.0.in0
+net ethercat-all-op lcec.0.all-op => and2.0.in1
+net estop-hw-ok and2.0.out => and2.1.in0
+net estop-user-ok iocontrol.0.user-enable-out => and2.1.in1
+net estop-enable and2.1.out => iocontrol.0.emc-enable-in

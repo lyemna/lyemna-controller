@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+# Pendant handwheel joint jog (before homing) for lyemna_sim.ini:
+# 3-axis trivkins, joint 0 = X, 1 = Y, 2 = Z. Load right after pendant.hal,
+# which creates the mpg-* nets these pins join.
+
+net mpg-counts   => joint.0.jog-counts joint.1.jog-counts joint.2.jog-counts
+net mpg-scale    => joint.0.jog-scale  joint.1.jog-scale  joint.2.jog-scale
+net mpg-enable-x => joint.0.jog-enable
+net mpg-enable-y => joint.1.jog-enable
+net mpg-enable-z => joint.2.jog-enable
+
+setp joint.0.jog-vel-mode 0
+setp joint.1.jog-vel-mode 0
+setp joint.2.jog-vel-mode 0

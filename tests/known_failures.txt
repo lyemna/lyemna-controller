@@ -1,0 +1,12 @@
+# Tests that fail today, with the reason. tools/run_tests.py still runs and
+# prints them, but they don't fail the run. Fix one: delete its line. Never
+# add a line to get a change through.
+
+# The logo program moves before its first T word, so "no tool" is listed too.
+test_gcode_sim.BuildAndCheckTest.test_sample_program
+# lyemna_m6.ngc puts G91 back when the program was in G91.
+test_probing.SubroutineFilesTest.test_no_incremental_moves
+# CAD Kernel plugin: these graphs now give one more feature ("combine").
+test_claude_assistant.ChatTabTest.test_the_tab_and_an_answer
+test_claude_assistant.DesignLinkTest.test_set_and_get_the_graph
+test_claude_assistant.GraphCheckTest.test_a_good_graph

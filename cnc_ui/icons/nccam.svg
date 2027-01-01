@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#e6edf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A part (cube) with an end mill cutting into its top. -->
+  <path d="M8 22 L24 14 L40 22 L40 36 L24 44 L8 36 Z"/>
+  <path d="M8 22 L24 30 L40 22"/>
+  <path d="M24 30 L24 44"/>
+  <path d="M21 4 L27 4 L27 18 L24 21 L21 18 Z"/>
+</svg>

@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+# ESP32-S3 touch MPG pendant for LinuxCNC 2.9.
+# Load from the INI as a POSTGUI_HALFILE so the halui pins already exist:
+#   [HAL]
+#   HALUI = halui
+#   POSTGUI_HALFILE = pendant.hal
+#
+# Only axis.* pins here: which joints make up each axis depends on the
+# machine, so the joint.* jog pins are added to these nets by a file
+# loaded right after this one (pendant_joints_sim.hal / _machine.hal).
+# If your config already connects any pin below, merge rather than duplicate.
+
+# USB to the pendant (stable by-id path: ls /dev/serial/by-id/). Used
+# while Bluetooth pairing doesn't work: the pendant refuses this PC's
+# connection until it is allowed on the pendant (README, "Bluetooth").
+loadusr -Wn pendant python3 pendant.py --port /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_44:BD:8D:61:26:5C-if00 --steps 0.001,0.01,0.1,1.0
+# Bluetooth LE to the paired pendant instead (README, "Bluetooth"):
+# loadusr -Wn pendant python3 pendant.py --ble 44:BD:8D:61:26:5D --steps 0.001,0.01,0.1,1.0
+
+# ---- Handwheel jog ----
+# axis.* pins jog in world mode (after homing); joint.* pins jog before homing.
+net mpg-counts   pendant.jog-counts   => axis.x.jog-counts axis.y.jog-counts axis.z.jog-counts
+net mpg-scale    pendant.jog-scale    => axis.x.jog-scale  axis.y.jog-scale  axis.z.jog-scale
+net mpg-enable-x pendant.jog-enable-x => axis.x.jog-enable
+net mpg-enable-y pendant.jog-enable-y => axis.y.jog-enable
+net mpg-enable-z pendant.jog-enable-z => axis.z.jog-enable
+
+# Position mode: the machine moves exactly the dialed distance.
+setp axis.x.jog-vel-mode  0
+setp axis.y.jog-vel-mode  0
+setp axis.z.jog-vel-mode  0
+
+# ---- Overrides (pendant sends percent, scale 0.01 -> 1.0 = 100 %) ----
+setp halui.feed-override.direct-value true
+setp halui.feed-override.count-enable true
+setp halui.feed-override.scale 0.01
+net pendant-feed-counts  pendant.feed-override-counts => halui.feed-override.counts
+net pendant-feed-value   halui.feed-override.value    => pendant.feed-override-value
+
+setp halui.spindle.0.override.direct-value true
+setp halui.spindle.0.override.count-enable true
+setp halui.spindle.0.override.scale 0.01
+net pendant-spindle-counts pendant.spindle-override-counts => halui.spindle.0.override.counts
+net pendant-spindle-value  halui.spindle.0.override.value  => pendant.spindle-override-value
+
+# ---- Program buttons ----
+net pendant-run    pendant.program-run    => halui.program.run
+net pendant-pause  pendant.program-pause  => halui.program.pause
+net pendant-resume pendant.program-resume => halui.program.resume
+net pendant-stop   pendant.program-stop   => halui.program.stop
+
+# ---- Status for the pendant screen ----
+net pendant-pos-x   halui.axis.x.pos-relative => pendant.pos-x
+net pendant-pos-y   halui.axis.y.pos-relative => pendant.pos-y
+net pendant-pos-z   halui.axis.z.pos-relative => pendant.pos-z
+net pendant-mpos-x  halui.axis.x.pos-feedback => pendant.mpos-x
+net pendant-mpos-y  halui.axis.y.pos-feedback => pendant.mpos-y
+net pendant-mpos-z  halui.axis.z.pos-feedback => pendant.mpos-z
+net pendant-estop   halui.estop.is-activated  => pendant.estop
+net pendant-on      halui.machine.is-on       => pendant.machine-on
+net pendant-running halui.program.is-running  => pendant.running
+net pendant-paused  halui.program.is-paused   => pendant.paused
+net pendant-homed   motion.is-all-homed       => pendant.homed
+net pendant-flood-is-on halui.flood.is-on        => pendant.flood-is-on
+net pendant-mist-is-on  halui.mist.is-on         => pendant.mist-is-on
+# Probe input on the PROBE page: add pendant.probe to the signal that already
+# drives motion.probe-input in your config (use that signal's name), e.g.:
+# net probe-in => pendant.probe
+
+# ---- MACHINE page ----
+# Software E-stop from the pendant: a convenience, NOT the safety E-stop.
+net pendant-estop-activate pendant.estop-activate => halui.estop.activate
+net pendant-estop-reset    pendant.estop-reset    => halui.estop.reset
+net pendant-power-on       pendant.power-on       => halui.machine.on
+net pendant-power-off      pendant.power-off      => halui.machine.off
+net pendant-home-all       pendant.home-all       => halui.home-all
+# Homing needs Manual mode: pendant.py switches to it before home-all.
+net pendant-mode-manual    pendant.mode-manual    => halui.mode.manual
+net pendant-is-manual      halui.mode.is-manual   => pendant.is-manual
+net pendant-flood-on       pendant.flood-on       => halui.flood.on
+net pendant-flood-off      pendant.flood-off      => halui.flood.off
+net pendant-mist-on        pendant.mist-on        => halui.mist.on
+net pendant-mist-off       pendant.mist-off       => halui.mist.off
+
+# ---- PROBE page and JOG "Go" buttons: MDI commands ----
+# Needs these eight lines in the INI [HALUI] section, in this order. If you
+# already have MDI_COMMAND lines, add these after them and renumber below.
+#   MDI_COMMAND = o<pendant_probe_z> call
+#   MDI_COMMAND = G10 L20 P0 X0
+#   MDI_COMMAND = G10 L20 P0 Y0
+#   MDI_COMMAND = G10 L20 P0 Z0
+#   MDI_COMMAND = G10 L20 P0 X0 Y0 Z0
+#   MDI_COMMAND = G90 G0 X0
+#   MDI_COMMAND = G90 G0 Y0
+#   MDI_COMMAND = G90 G0 Z0
+net pendant-probe-z  pendant.mdi-probe-z  => halui.mdi-command-00
+net pendant-zero-x   pendant.mdi-zero-x   => halui.mdi-command-01
+net pendant-zero-y   pendant.mdi-zero-y   => halui.mdi-command-02
+net pendant-zero-z   pendant.mdi-zero-z   => halui.mdi-command-03
+net pendant-zero-all pendant.mdi-zero-all => halui.mdi-command-04
+net pendant-goto-x0  pendant.mdi-goto-x0  => halui.mdi-command-05
+net pendant-goto-y0  pendant.mdi-goto-y0  => halui.mdi-command-06
+net pendant-goto-z0  pendant.mdi-goto-z0  => halui.mdi-command-07

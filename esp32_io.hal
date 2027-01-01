@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+# ESP32-S3 boards as test inputs and outputs over USB (esp32_io.py,
+# firmware/esp32_io, docs/user/esp32-io.md). To use it, add to [HAL] in
+# lyemna_sim.ini (after the pendant lines):
+#   POSTGUI_HALFILE = esp32_io.hal
+#
+# NOT a safety device and not realtime: never wire it into the E-stop
+# chain, the drives' enable or a motion pin of the real machine.
+#
+# One line per board. Two boards on /dev/ttyACM0 and /dev/ttyACM1 can
+# swap at boot: use their stable names (ls /dev/serial/by-id/).
+loadusr -Wn esp1 python3 esp32_io.py --name esp1 --port /dev/ttyACM0
+# loadusr -Wn esp2 python3 esp32_io.py --name esp2 --port /dev/ttyACM1
+
+# ---- Standard signals: one per pin, always there ----
+# Use these names everywhere (the HAL section, your own files): a
+# Lamp on esp1-in-02 shows the button on GPIO 8 at once, and an output
+# signal (an Input node in the HAL section: Set 1 / Set 0 with Live
+# values) lights its LED. To drive an output from logic, add your
+# component's output to the signal: net esp1-out-01 my-toggle.out
+# (a pin is on one signal only, so join these, don't net the pin again).
+# Inputs (board -> HAL): GPIO 6 7 8 9 10 11 40 41 42 47
+net esp1-in-00 esp1.in-00
+net esp1-in-01 esp1.in-01
+net esp1-in-02 esp1.in-02
+net esp1-in-03 esp1.in-03
+net esp1-in-04 esp1.in-04
+net esp1-in-05 esp1.in-05
+net esp1-in-06 esp1.in-06
+net esp1-in-07 esp1.in-07
+net esp1-in-08 esp1.in-08
+net esp1-in-09 esp1.in-09
+# Touch pads GPIO 12 13, ADCs GPIO 1 2 4 5 (0 to 1), BOOT button, link
+net esp1-touch-0 esp1.touch-0
+net esp1-touch-1 esp1.touch-1
+net esp1-adc-0 esp1.adc-0
+net esp1-adc-1 esp1.adc-1
+net esp1-adc-2 esp1.adc-2
+net esp1-adc-3 esp1.adc-3
+net esp1-boot esp1.boot
+net esp1-connected esp1.connected
+# Outputs (HAL -> board): GPIO 14 15 16 17 18 21 38 39, then the RGB LED.
+# Off at start; sets makes each one an Input node to switch by hand.
+net esp1-out-00 esp1.out-00
+sets esp1-out-00 0
+net esp1-out-01 esp1.out-01
+sets esp1-out-01 0
+net esp1-out-02 esp1.out-02
+sets esp1-out-02 0
+net esp1-out-03 esp1.out-03
+sets esp1-out-03 0
+net esp1-out-04 esp1.out-04
+sets esp1-out-04 0
+net esp1-out-05 esp1.out-05
+sets esp1-out-05 0
+net esp1-out-06 esp1.out-06
+sets esp1-out-06 0
+net esp1-out-07 esp1.out-07
+sets esp1-out-07 0
+net esp1-led-red esp1.led-red
+sets esp1-led-red 0
+net esp1-led-green esp1.led-green
+sets esp1-led-green 0
+net esp1-led-blue esp1.led-blue
+sets esp1-led-blue 0

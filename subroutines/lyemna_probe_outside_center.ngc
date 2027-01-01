@@ -1,0 +1,59 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - center of a boss or web (top, then the sides).
+;   #1..#12 shared settings (see lyemna_probe_begin.ngc)
+;   #13 1 = measure X    #14 1 = measure Y
+;   #15 approximate X size    #16 approximate Y size
+; Start: over the center, within the search distance above the top. Each
+; side is touched from half the size plus the XY clearance out from the
+; center, at the probe depth below the top. Ends over the center at the
+; Z clearance.
+
+o<lyemna_probe_outside_center> sub
+  M73
+  o<lyemna_probe_begin> call [#1] [#2] [#3] [#4] [#5] [#6] [#7] [#8] [#9] [#10] [#11] [#12]
+  #<do_x> = #13
+  #<do_y> = #14
+  o100 if [#<do_x> EQ 0 AND #<do_y> EQ 0]
+    (abort, Probe center: nothing to measure)
+  o100 endif
+  o101 if [#15 LE 0 OR #16 LE 0]
+    (abort, Probe center: feature size must be positive)
+  o101 endif
+  #<cx> = #5420
+  #<cy> = #5421
+  #<wx> = 0
+  #<wy> = 0
+
+  o<lyemna_probe_touch> call [2] [-1] [#<_lp_search>]
+  #<top> = #<_value>
+  #<z_safe> = [#<top> + #<_lp_z_clear>]
+  #<z_measure> = [#<top> - #<_lp_depth>]
+  o<lyemna_probe_goto> call [#<cx>] [#<cy>] [#<z_safe>]
+
+  o110 if [#<do_x> NE 0]
+    #<out_x> = [#15 / 2 + #<_lp_xy_clear>]
+    o<lyemna_probe_side> call [0] [1] [#<out_x>] [#<z_measure>] [#<z_safe>] [#<out_x>]
+    #<low> = #<_value>
+    o<lyemna_probe_side> call [0] [-1] [#<out_x>] [#<z_measure>] [#<z_safe>] [#<out_x>]
+    #<high> = #<_value>
+    #<cx> = [[#<low> + #<high>] / 2]
+    #<wx> = [#<high> - #<low>]
+    o<lyemna_probe_goto> call [#<cx>] [#<cy>] [#<z_safe>]
+  o110 endif
+  o120 if [#<do_y> NE 0]
+    #<out_y> = [#16 / 2 + #<_lp_xy_clear>]
+    o<lyemna_probe_side> call [1] [1] [#<out_y>] [#<z_measure>] [#<z_safe>] [#<out_y>]
+    #<low> = #<_value>
+    o<lyemna_probe_side> call [1] [-1] [#<out_y>] [#<z_measure>] [#<z_safe>] [#<out_y>]
+    #<high> = #<_value>
+    #<cy> = [[#<low> + #<high>] / 2]
+    #<wy> = [#<high> - #<low>]
+    o<lyemna_probe_goto> call [#<cx>] [#<cy>] [#<z_safe>]
+  o120 endif
+  #<diameter> = [[#<wx> + #<wy>] / 2]
+
+  o<lyemna_probe_set> call [#<cx>] [#<cy>] [#<top>] [#<do_x>] [#<do_y>] [1]
+  (DEBUG, PROBE|op=outside_center|x=#<cx>|y=#<cy>|z=#<top>|width_x=#<wx>|width_y=#<wy>|diameter=#<diameter>)
+o<lyemna_probe_outside_center> endsub
+M2

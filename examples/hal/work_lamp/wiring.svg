@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="691" height="324" viewBox="0 0 691 324" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="32" font-size="18" font-weight="bold" fill="#1d2733">Work lamp: an EtherCAT input switches an EtherCAT output</text>
+<text x="30.0" y="50" font-size="12" fill="#5d6b7a">Wiring, left to right: each line is one wire run (tools/make_hal_example_diagrams.py).</text>
+<text x="30.0" y="92.0" font-size="14" font-weight="bold" fill="#1d2733">24 V field wiring (the machine&#x27;s terminals)</text>
+<rect x="30.0" y="125.0" width="53.0" height="26" rx="5" fill="#f4f7fa" stroke="#b9c4cf"/>
+<text x="56.5" y="142.0" font-size="12" fill="#1d2733" text-anchor="middle">+24 V</text>
+<line x1="83.0" y1="138.0" x2="109.0" y2="138.0" stroke="#1d2733" stroke-width="1.6"/>
+<line x1="109.0" y1="138.0" x2="128.3" y2="138.0" stroke="#1d2733" stroke-width="1.6"/>
+<line x1="164.3" y1="138.0" x2="183.6" y2="138.0" stroke="#1d2733" stroke-width="1.6"/>
+<circle cx="130.3" cy="138.0" r="2.5" fill="#1d2733"/>
+<circle cx="162.3" cy="138.0" r="2.5" fill="#1d2733"/>
+<line x1="128.3" y1="130.0" x2="164.3" y2="130.0" stroke="#1d2733" stroke-width="1.8"/>
+<line x1="146.3" y1="130.0" x2="146.3" y2="122.0" stroke="#1d2733" stroke-width="1.8"/>
+<text x="146.3" y="118.0" font-size="11" fill="#1d2733" text-anchor="middle">lamp button</text>
+<line x1="183.6" y1="138.0" x2="209.6" y2="138.0" stroke="#1d2733" stroke-width="1.6"/>
+<rect x="209.6" y="125.0" width="290.6" height="26" rx="5" fill="#f4f7fa" stroke="#b9c4cf"/>
+<text x="354.9" y="142.0" font-size="12" fill="#1d2733" text-anchor="middle">EL1008, slave 8, input 4 (lcec.0.8.din-3)</text>
+<rect x="30.0" y="181.0" width="303.8" height="26" rx="5" fill="#f4f7fa" stroke="#b9c4cf"/>
+<text x="181.9" y="198.0" font-size="12" fill="#1d2733" text-anchor="middle">EL2008, slave 6, output 8 (lcec.0.6.dout-7)</text>
+<line x1="333.8" y1="194.0" x2="359.8" y2="194.0" stroke="#1d2733" stroke-width="1.6"/>
+<line x1="359.8" y1="194.0" x2="373.0" y2="194.0" stroke="#1d2733" stroke-width="1.6"/>
+<line x1="409.0" y1="194.0" x2="422.2" y2="194.0" stroke="#1d2733" stroke-width="1.6"/>
+<circle cx="391.0" cy="194.0" r="11" fill="#d0d6dc" stroke="#1d2733" stroke-width="1.6"/>
+<path d="M383.2,186.2 L398.8,201.8 M383.2,201.8 L398.8,186.2" stroke="#1d2733" stroke-width="1.4"/>
+<text x="391.0" y="174.0" font-size="11" fill="#1d2733" text-anchor="middle">work lamp</text>
+<line x1="422.2" y1="194.0" x2="448.2" y2="194.0" stroke="#1d2733" stroke-width="1.6"/>
+<rect x="448.2" y="181.0" width="39.8" height="26" rx="5" fill="#f4f7fa" stroke="#b9c4cf"/>
+<text x="468.1" y="198.0" font-size="12" fill="#1d2733" text-anchor="middle">0 V</text>
+<text x="30.0" y="264.0" font-size="12" fill="#5d6b7a">• lcec counts from 0: din-3 is the terminal&#x27;s input 4, dout-7 its output 8.</text>
+<text x="30.0" y="284.0" font-size="12" fill="#5d6b7a">• Slave numbers follow ethercat-conf.xml (idx=&quot;8&quot;, idx=&quot;6&quot;).</text>
+</svg>

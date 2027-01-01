@@ -1,0 +1,45 @@
+# Every test, on the system the controller runs on (Debian 13).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      # debian:trixie, 2026-12-20
+      image: debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install Debian packages
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            ca-certificates git shellcheck fonts-dejavu-core libgl1-mesa-dri \
+            linuxcnc-uspace python3-numpy python3-serial python3-vtk9 \
+            python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtwidgets \
+            python3-pyside6.qtsvg python3-pyside6.qtnetwork python3-pyside6.qtopenglwidgets \
+            python3-pyside6.qtpdf python3-pyside6.qttest
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the installer script
+        run: shellcheck install.sh
+      - name: Run the tests as a normal user
+        run: |
+          useradd --create-home ci
+          chown -R ci: .
+          runuser -u ci -- python3 tools/run_tests.py

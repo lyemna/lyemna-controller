@@ -1,0 +1,33 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - one edge of the part.
+;   #1..#12 shared settings (see lyemna_probe_begin.ngc)
+;   #13 axis: 0 X, 1 Y    #14 direction: 1 or -1 (toward the edge)
+; Start: beside the part, lowered to measuring depth, within the search
+; distance of the edge. Comes back to the start when done.
+
+o<lyemna_probe_edge> sub
+  M73
+  o<lyemna_probe_begin> call [#1] [#2] [#3] [#4] [#5] [#6] [#7] [#8] [#9] [#10] [#11] [#12]
+  #<axis> = #13
+  #<dir> = #14
+  o100 if [#<axis> NE 0 AND #<axis> NE 1]
+    (abort, Probe edge: axis must be X or Y)
+  o100 endif
+  #<x0> = #5420
+  #<y0> = #5421
+  #<z0> = #5422
+
+  o<lyemna_probe_touch> call [#<axis>] [#<dir>] [#<_lp_search>]
+  #<edge> = [#<_value> + #<dir> * #<_lp_r>]
+  o<lyemna_probe_goto> call [#<x0>] [#<y0>] [#<z0>]
+
+  o110 if [#<axis> EQ 0]
+    o<lyemna_probe_set> call [#<edge>] [0] [0] [1] [0] [0]
+    (DEBUG, PROBE|op=edge|x=#<edge>)
+  o110 else
+    o<lyemna_probe_set> call [0] [#<edge>] [0] [0] [1] [0]
+    (DEBUG, PROBE|op=edge|y=#<edge>)
+  o110 endif
+o<lyemna_probe_edge> endsub
+M2

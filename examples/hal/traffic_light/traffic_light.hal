@@ -1,0 +1,67 @@
+# traffic_light.hal: a three-colour traffic light with a timer, as a small
+# example of HAL logic on the HAL node page. Nothing here touches the
+# machine.
+#
+# How it works: a signal generator is the timer. Its sawtooth ramps from 0
+# to 10 (seconds) and starts again, once every 10 s. Three window
+# comparators (wcomp) turn that time into the three lights:
+#   red     0 s to 4 s
+#   green   4 s to 8 s
+#   yellow  8 s to 10 s, blinking (on 0.5 s, off 0.5 s)
+# then red again. The blink is a second siggen channel's clock (a bit, on
+# in the second half of each second), turned round by a not so yellow
+# lights first, and let through by an and2 only while yellow's window is
+# open. tl-stop (an Input node) holds the timer at its start:
+# the light stays red while it is on.
+#
+# Change the timing with the setp lines: the cycle is 1 / frequency
+# seconds (amplitude and offset are half of it), and each light's window
+# is its wcomp's min and max; the blink rate is siggen.1.frequency.
+#
+# Try it without LinuxCNC: HAL section > Open HAL file... >
+# examples/hal/traffic_light/traffic_light.hal, then Run. The three Lamp nodes light in
+# turn, yellow blinking; tap tl-stop and Set it to 1 to hold the light at
+# red.
+# Or on the running sim: halcmd -f examples/hal/traffic_light/traffic_light.hal, then
+# Live values on. Not for the machine's ini.
+
+# --- added on the HAL node page ---
+loadrt siggen num_chan=2
+addf siggen.0.update servo-thread
+addf siggen.1.update servo-thread
+loadrt wcomp count=3
+addf wcomp.0 servo-thread
+addf wcomp.1 servo-thread
+addf wcomp.2 servo-thread
+loadrt not count=1
+addf not.0 servo-thread
+loadrt and2 count=1
+addf and2.0 servo-thread
+
+# The timer: 0 to 10 s, once every 10 s.
+setp siggen.0.frequency 0.1
+setp siggen.0.amplitude 5
+setp siggen.0.offset 5
+
+# Red 0-4 s, green 4-8 s, yellow 8-10 s (min < time < max).
+setp wcomp.0.min -1
+setp wcomp.0.max 4
+setp wcomp.1.min 4
+setp wcomp.1.max 8
+setp wcomp.2.min 8
+setp wcomp.2.max 11
+
+# The blink: siggen.1.clock is off 0.5 s, then on 0.5 s; not.0 turns it
+# round (on first).
+setp siggen.1.frequency 1
+
+newsig tl-stop bit
+sets tl-stop 0
+net tl-stop siggen.0.reset
+net tl-time siggen.0.sawtooth => wcomp.0.in wcomp.1.in wcomp.2.in
+net tl-red wcomp.0.out
+net tl-green wcomp.1.out
+net tl-yellow-time wcomp.2.out => and2.0.in0
+net tl-clock siggen.1.clock => not.0.in
+net tl-blink not.0.out => and2.0.in1
+net tl-yellow and2.0.out

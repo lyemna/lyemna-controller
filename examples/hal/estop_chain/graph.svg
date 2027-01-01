@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="366" viewBox="0 0 1130 366" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="32" font-size="18" font-weight="bold" fill="#1d2733">estop_chain.hal</text>
+<text x="30.0" y="52" font-size="12" fill="#5d6b7a">HAL nodes and wires, drawn from the .hal file (tools/make_hal_example_diagrams.py). Wire labels are signal names.</text>
+<path d="M140.0,196.0 C215.0,196.0 215.0,196.0 290.0,196.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="146.0" y="191.0" font-size="10" fill="#2e9d5b">estop-chain-ok</text>
+<path d="M140.0,108.0 C215.0,108.0 215.0,216.0 290.0,216.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="146.0" y="103.0" font-size="10" fill="#2e9d5b">ethercat-all-op</text>
+<path d="M422.1,196.0 C525.1,196.0 525.1,147.0 628.2,147.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="428.1" y="191.0" font-size="10" fill="#2e9d5b">estop-hw-ok</text>
+<path d="M478.2,108.0 C553.2,108.0 553.2,167.0 628.2,167.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="484.2" y="103.0" font-size="10" fill="#2e9d5b">estop-user-ok</text>
+<path d="M760.3,147.0 C835.3,147.0 835.3,157.0 910.3,157.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="766.3" y="142.0" font-size="10" fill="#2e9d5b">estop-enable</text>
+<rect x="30.0" y="158.0" width="110.0" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M30.0,184.0 V164.0 Q30.0,158.0 36.0,158.0 H134.0 Q140.0,158.0 140.0,164.0 V184.0 Z" fill="#6d7782"/>
+<text x="40.0" y="176.0" font-size="13" font-weight="bold" fill="#ffffff">lcec.0.5</text>
+<circle cx="140.0" cy="196.0" r="4" fill="#2e9d5b"/>
+<text x="130.0" y="200.0" font-size="12" fill="#1d2733" text-anchor="end">din-6</text>
+<rect x="290.0" y="158.0" width="132.1" height="72.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M290.0,184.0 V164.0 Q290.0,158.0 296.0,158.0 H416.1 Q422.1,158.0 422.1,164.0 V184.0 Z" fill="#2f6f9f"/>
+<text x="300.0" y="176.0" font-size="13" font-weight="bold" fill="#ffffff">and2.0  (and2)</text>
+<circle cx="290.0" cy="196.0" r="4" fill="#2e9d5b"/>
+<text x="300.0" y="200.0" font-size="12" fill="#1d2733">in0</text>
+<circle cx="290.0" cy="216.0" r="4" fill="#2e9d5b"/>
+<text x="300.0" y="220.0" font-size="12" fill="#1d2733">in1</text>
+<circle cx="422.1" cy="196.0" r="4" fill="#2e9d5b"/>
+<text x="412.1" y="200.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<rect x="30.0" y="70.0" width="110.0" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M30.0,96.0 V76.0 Q30.0,70.0 36.0,70.0 H134.0 Q140.0,70.0 140.0,76.0 V96.0 Z" fill="#6d7782"/>
+<text x="40.0" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">lcec.0</text>
+<circle cx="140.0" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="130.0" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">all-op</text>
+<rect x="628.2" y="109.0" width="132.1" height="72.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M628.2,135.0 V115.0 Q628.2,109.0 634.2,109.0 H754.3 Q760.3,109.0 760.3,115.0 V135.0 Z" fill="#2f6f9f"/>
+<text x="638.2" y="127.0" font-size="13" font-weight="bold" fill="#ffffff">and2.1  (and2)</text>
+<circle cx="628.2" cy="147.0" r="4" fill="#2e9d5b"/>
+<text x="638.2" y="151.0" font-size="12" fill="#1d2733">in0</text>
+<circle cx="628.2" cy="167.0" r="4" fill="#2e9d5b"/>
+<text x="638.2" y="171.0" font-size="12" fill="#1d2733">in1</text>
+<circle cx="760.3" cy="147.0" r="4" fill="#2e9d5b"/>
+<text x="750.3" y="151.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<rect x="290.0" y="70.0" width="188.2" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M290.0,96.0 V76.0 Q290.0,70.0 296.0,70.0 H472.2 Q478.2,70.0 478.2,76.0 V96.0 Z" fill="#6b4fa0"/>
+<text x="300.0" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">iocontrol.0  (writes)</text>
+<circle cx="478.2" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="468.2" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">user-enable-out</text>
+<rect x="910.3" y="119.0" width="180.2" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M910.3,145.0 V125.0 Q910.3,119.0 916.3,119.0 H1084.4 Q1090.4,119.0 1090.4,125.0 V145.0 Z" fill="#6b4fa0"/>
+<text x="920.3" y="137.0" font-size="13" font-weight="bold" fill="#ffffff">iocontrol.0  (reads)</text>
+<circle cx="910.3" cy="157.0" r="4" fill="#2e9d5b"/>
+<text x="920.3" y="161.0" font-size="12" fill="#1d2733">emc-enable-in</text>
+<rect x="30.0" y="259.0" width="14" height="14" rx="3" fill="#2f6f9f"/>
+<text x="52.0" y="270.0" font-size="12" fill="#5d6b7a">this example&#x27;s components</text>
+<rect x="30.0" y="281.0" width="14" height="14" rx="3" fill="#6b4fa0"/>
+<text x="52.0" y="292.0" font-size="12" fill="#5d6b7a">LinuxCNC (halui, motion, iocontrol)</text>
+<rect x="30.0" y="303.0" width="14" height="14" rx="3" fill="#6d7782"/>
+<text x="52.0" y="314.0" font-size="12" fill="#5d6b7a">EtherCAT terminals (lcec)</text>
+</svg>

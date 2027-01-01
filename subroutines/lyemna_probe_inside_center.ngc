@@ -1,0 +1,49 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - center of a pocket, bore or slot (also tip calibration
+; in a ring gauge, run with a zero tip diameter).
+;   #1..#12 shared settings (see lyemna_probe_begin.ngc)
+;   #13 1 = measure X    #14 1 = measure Y
+;   #15 approximate X size    #16 approximate Y size
+; Start: near the center, lowered to measuring depth. Measuring both axes
+; does X, Y, then X again from the true Y center. Ends at the center.
+
+o<lyemna_probe_inside_center> sub
+  M73
+  o<lyemna_probe_begin> call [#1] [#2] [#3] [#4] [#5] [#6] [#7] [#8] [#9] [#10] [#11] [#12]
+  #<do_x> = #13
+  #<do_y> = #14
+  o100 if [#<do_x> EQ 0 AND #<do_y> EQ 0]
+    (abort, Probe center: nothing to measure)
+  o100 endif
+  o101 if [#15 LE 0 OR #16 LE 0]
+    (abort, Probe center: feature size must be positive)
+  o101 endif
+  #<reach_x> = [#15 / 2 + #<_lp_xy_clear>]
+  #<reach_y> = [#16 / 2 + #<_lp_xy_clear>]
+  #<cx> = #5420
+  #<cy> = #5421
+  #<wx> = 0
+  #<wy> = 0
+
+  o110 if [#<do_x> NE 0]
+    o<lyemna_probe_span> call [0] [#<reach_x>]
+    #<cx> = #<_value>
+    #<wx> = [#<_lp_span> + #<_lp_tip>]
+  o110 endif
+  o120 if [#<do_y> NE 0]
+    o<lyemna_probe_span> call [1] [#<reach_y>]
+    #<cy> = #<_value>
+    #<wy> = [#<_lp_span> + #<_lp_tip>]
+  o120 endif
+  o130 if [#<do_x> NE 0 AND #<do_y> NE 0]
+    o<lyemna_probe_span> call [0] [#<reach_x>]
+    #<cx> = #<_value>
+    #<wx> = [#<_lp_span> + #<_lp_tip>]
+  o130 endif
+  #<diameter> = [[#<wx> + #<wy>] / 2]
+
+  o<lyemna_probe_set> call [#<cx>] [#<cy>] [0] [#<do_x>] [#<do_y>] [0]
+  (DEBUG, PROBE|op=inside_center|x=#<cx>|y=#<cy>|width_x=#<wx>|width_y=#<wy>|diameter=#<diameter>)
+o<lyemna_probe_inside_center> endsub
+M2

@@ -1,0 +1,35 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - outside corner of the part (top, then both sides).
+;   #1..#12 shared settings (see lyemna_probe_begin.ngc)
+;   #13 X direction toward the X side: 1 = left side, -1 = right side
+;   #14 Y direction toward the Y side: 1 = front side, -1 = back side
+; Start: over the part, about the XY clearance in from both edges of the
+; corner, within the search distance above the top. Each side is touched
+; from the XY clearance outside it, at the probe depth below the top.
+; Ends back over the start at the Z clearance.
+
+o<lyemna_probe_outside_corner> sub
+  M73
+  o<lyemna_probe_begin> call [#1] [#2] [#3] [#4] [#5] [#6] [#7] [#8] [#9] [#10] [#11] [#12]
+  #<xdir> = #13
+  #<ydir> = #14
+  #<x0> = #5420
+  #<y0> = #5421
+
+  o<lyemna_probe_touch> call [2] [-1] [#<_lp_search>]
+  #<top> = #<_value>
+  #<z_safe> = [#<top> + #<_lp_z_clear>]
+  #<z_measure> = [#<top> - #<_lp_depth>]
+  o<lyemna_probe_goto> call [#<x0>] [#<y0>] [#<z_safe>]
+
+  #<step> = [#<_lp_xy_clear> * 2]
+  o<lyemna_probe_side> call [0] [#<xdir>] [#<step>] [#<z_measure>] [#<z_safe>] [#<_lp_search>]
+  #<x_edge> = #<_value>
+  o<lyemna_probe_side> call [1] [#<ydir>] [#<step>] [#<z_measure>] [#<z_safe>] [#<_lp_search>]
+  #<y_edge> = #<_value>
+
+  o<lyemna_probe_set> call [#<x_edge>] [#<y_edge>] [#<top>] [1] [1] [1]
+  (DEBUG, PROBE|op=outside_corner|x=#<x_edge>|y=#<y_edge>|z=#<top>)
+o<lyemna_probe_outside_corner> endsub
+M2

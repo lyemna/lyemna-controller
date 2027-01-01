@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="236" viewBox="0 0 816 236" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="32" font-size="18" font-weight="bold" fill="#1d2733">esp32_push_button.hal</text>
+<text x="30.0" y="52" font-size="12" fill="#5d6b7a">HAL nodes and wires, drawn from the .hal file (tools/make_hal_example_diagrams.py). Wire labels are signal names.</text>
+<path d="M162.1,108.0 C237.1,108.0 237.1,108.0 312.1,108.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="168.1" y="103.0" font-size="10" fill="#2e9d5b">esp1-in-01</text>
+<path d="M492.3,108.0 C567.3,108.0 567.3,108.0 642.3,108.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="498.3" y="103.0" font-size="10" fill="#2e9d5b">esp1-out-01</text>
+<rect x="30.0" y="70.0" width="132.1" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M30.0,96.0 V76.0 Q30.0,70.0 36.0,70.0 H156.1 Q162.1,70.0 162.1,76.0 V96.0 Z" fill="#1f8a70"/>
+<text x="40.0" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">esp1  (writes)</text>
+<circle cx="162.1" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="152.1" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">in-01</text>
+<rect x="642.3" y="70.0" width="124.1" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M642.3,96.0 V76.0 Q642.3,70.0 648.3,70.0 H760.4 Q766.4,70.0 766.4,76.0 V96.0 Z" fill="#1f8a70"/>
+<text x="652.3" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">esp1  (reads)</text>
+<circle cx="642.3" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="652.3" y="112.0" font-size="12" fill="#1d2733">out-01</text>
+<rect x="312.1" y="70.0" width="180.2" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M312.1,96.0 V76.0 Q312.1,70.0 318.1,70.0 H486.3 Q492.3,70.0 492.3,76.0 V96.0 Z" fill="#2f6f9f"/>
+<text x="322.1" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">esp-toggle  (toggle)</text>
+<circle cx="312.1" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="322.1" y="112.0" font-size="12" fill="#1d2733">in</text>
+<circle cx="492.3" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="482.3" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<rect x="30.0" y="151.0" width="14" height="14" rx="3" fill="#2f6f9f"/>
+<text x="52.0" y="162.0" font-size="12" fill="#5d6b7a">this example&#x27;s components</text>
+<rect x="30.0" y="173.0" width="14" height="14" rx="3" fill="#1f8a70"/>
+<text x="52.0" y="184.0" font-size="12" fill="#5d6b7a">ESP32 test board (esp32_io.hal)</text>
+</svg>

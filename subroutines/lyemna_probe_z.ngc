@@ -1,0 +1,22 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - top surface (Z).
+;   #1..#12 shared settings (see lyemna_probe_begin.ngc)
+; Start: over the surface, within the search distance above it. Ends at
+; the Z clearance above the surface. Also run by the pendant's Probe Z
+; button (pendant_probe_z.ngc).
+
+o<lyemna_probe_z> sub
+  M73
+  o<lyemna_probe_begin> call [#1] [#2] [#3] [#4] [#5] [#6] [#7] [#8] [#9] [#10] [#11] [#12]
+  #<x0> = #5420
+  #<y0> = #5421
+
+  o<lyemna_probe_touch> call [2] [-1] [#<_lp_search>]
+  #<top> = #<_value>
+  o<lyemna_probe_goto> call [#<x0>] [#<y0>] [#<top> + #<_lp_z_clear>]
+
+  o<lyemna_probe_set> call [0] [0] [#<top>] [0] [0] [1]
+  (DEBUG, PROBE|op=surface_z|z=#<top>)
+o<lyemna_probe_z> endsub
+M2

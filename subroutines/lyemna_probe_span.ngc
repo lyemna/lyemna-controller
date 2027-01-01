@@ -1,0 +1,26 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing helper - measure across a pocket or slot from inside.
+;   #1 axis: 0 X, 1 Y    #2 max travel each way
+; Touches the - wall, comes back, touches the + wall, then moves to the
+; middle. Returns the center; #<_lp_span> is the trip-point span (add the
+; tip diameter for the width).
+
+o<lyemna_probe_span> sub
+  #<x0> = #5420
+  #<y0> = #5421
+  #<z0> = #5422
+  o<lyemna_probe_touch> call [#1] [-1] [#2]
+  #<low> = #<_value>
+  o<lyemna_probe_goto> call [#<x0>] [#<y0>] [#<z0>]
+  o<lyemna_probe_touch> call [#1] [1] [#2]
+  #<high> = #<_value>
+  #<center> = [[#<low> + #<high>] / 2]
+  #<_lp_span> = [#<high> - #<low>]
+  o100 if [#1 EQ 0]
+    o<lyemna_probe_goto> call [#<center>] [#<y0>] [#<z0>]
+  o100 else
+    o<lyemna_probe_goto> call [#<x0>] [#<center>] [#<z0>]
+  o100 endif
+o<lyemna_probe_span> endsub [#<center>]
+M2

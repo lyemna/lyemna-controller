@@ -1,0 +1,73 @@
+# Compiled files
+*.o
+*.so
+*.pyc
+*.pyo
+__pycache__/
+
+
+# LinuxCNC specific
+*.var
+*.var.bak
+*.nml
+position.txt
+*.position
+tool.tbl.bak
+*_cmds.hal
+# Per-machine probe settings, saved by the UI's Probe page
+probe_settings.json
+subroutines/lyemna_probe_settings.ngc
+# Per-machine settings, saved by the UI (ATC page / Settings > ATC)
+atc_settings.json
+subroutines/lyemna_atc_settings.ngc
+subroutines/lyemna_atc_pocket.ngc
+# Per-machine tool length sensor settings, saved by the UI
+tls_settings.json
+subroutines/lyemna_tls_settings.ngc
+# Node positions, notes and groups of the HAL page (per machine)
+hal_nodes.json
+
+# Log files
+*.log
+debug.txt
+
+# Backup files
+*~
+*.bak
+*.swp
+*.swo
+.*.swp
+
+# IDE and editor files
+.vscode/
+.idea/
+*.sublime-*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+# Installed plugins (Settings > Plugins) - per machine
+/plugins/
+# Zones (Zones section) and their loaded 3D models - per machine
+zones_settings.json
+/zone_models/
+# Tool library (Tools page > Library) and imported Fusion 360 files - per machine
+tool_library.json
+tool_library.json.bad
+/tool_libraries/
+# Startup G-code (Help page) - per machine
+startup_gcode_settings.json
+# Macros (Program page > Macros) - per machine; the .ngc files are generated
+macros.json
+macros.json.bad
+subroutines/lyemna_macro_*.ngc
+
+
+# A CAD kernel venv (the cad_kernel plugin makes one in plugins/.cad_kernel.data)
+.venv-cad/
+
+# PlatformIO builds (firmware/*)
+firmware/*/.pio/
+
+# Machine configurations written by the setup wizard (per user, not shipped).
+machines/

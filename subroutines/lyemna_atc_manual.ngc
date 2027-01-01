@@ -1,0 +1,26 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - change by hand: #1 tool to take out (0 = none), #2 tool to
+; put in (0 = none). Goes to the change position, tells the UI (which
+; shows the operator what to swap) and pauses; Continue / Cycle Start
+; goes on. The spindle's own Unclamp button opens the drawbar (only with
+; the spindle stopped and no program running - EL7_machine.hal). After
+; Continue the sensors must show the swap was done: clamped on the new
+; tool, or empty when nothing goes in.
+
+o<lyemna_atc_manual> sub
+  G53 G0 Z#<_atc_z_safe>
+  o100 if [#<_atc_manual_goto> NE 0]
+    G53 G0 X#<_atc_change_x> Y#<_atc_change_y>
+  o100 endif
+  G53 G0 Z#<_atc_change_z>
+  (DEBUG, ATC|op=manual|remove=#1|insert=#2)
+  M0
+  o110 if [#2 GT 0]
+    o<lyemna_atc_check> call [2] [6] [#2] [0]
+  o110 else
+    o<lyemna_atc_check> call [3] [6] [0] [0]
+  o110 endif
+  G53 G0 Z#<_atc_z_safe>
+o<lyemna_atc_manual> endsub
+M2

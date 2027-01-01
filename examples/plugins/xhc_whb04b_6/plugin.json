@@ -1,0 +1,33 @@
+{
+  "id": "xhc_whb04b_6",
+  "name": "XHC",
+  "version": "1.1.2",
+  "description": "Wireless MPG pendant (XHC WHB04B-6) through LinuxCNC's xhc-whb04b-6 driver. Runs halcmd to start the driver and wire its HAL pins while enabled: it takes over the jog and halui input pins other HAL files use (the ESP32 pendant) and gives them back when disabled. The red RESET key trips the E-stop (release it on the screen). Safe Z, W-Home, Probe Z and the macro buttons send the MDI commands in its settings.",
+  "author": "Mohamed Bakhouche, Lyemna (lyemna.com)",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://lyemna.com",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "icon": "icon.svg",
+  "permissions": [
+    "mdi",
+    "estop"
+  ],
+  "settings": {
+    "take_over": true,
+    "start_delay_s": 5,
+    "safe_z": "G53 G0 Z0",
+    "w_home": "G90 G0 X0 Y0",
+    "probe_z": "o<pendant_probe_z> call",
+    "macro_1": "",
+    "macro_2": "",
+    "macro_5": "",
+    "macro_6": "",
+    "macro_7": "",
+    "macro_9": "",
+    "macro_11": "",
+    "macro_12": "",
+    "macro_13": "",
+    "macro_14": ""
+  }
+}

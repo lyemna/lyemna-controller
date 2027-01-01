@@ -1,0 +1,12 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - M26 opens the rack (moves it out):
+;   [RS274NGC] REMAP = M26 modalgroup=10 ngc=lyemna_m26
+; Same output and wait as a tool change (Settings > ATC > Rack); does
+; nothing when "Rack moves out" is off. M23 closes it again.
+
+o<lyemna_m26> sub
+  o<lyemna_atc_settings> call
+  o<lyemna_atc_rack> call [1]
+o<lyemna_m26> endsub
+M2

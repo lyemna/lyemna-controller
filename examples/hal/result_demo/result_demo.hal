@@ -1,0 +1,23 @@
+# result_demo.hal: made on the Lyemna HAL node page.
+# To use it, name it in the ini's [HAL] section after the machine's HAL file:
+#   HALFILE = result_demo.hal
+# (or POSTGUI_HALFILE when it uses halui or screen pins).
+
+# --- added on the HAL node page ---
+newsig button bit
+sets button 0
+loadrt not count=1
+addf not.0 servo-thread
+loadrt mux2 count=1
+addf mux2.0 servo-thread
+loadrt scale count=1
+addf scale.0 servo-thread
+newsig output-float float
+net button not.0.in
+net not-out not.0.out => mux2.0.sel
+setp mux2.0.in0 0
+setp mux2.0.in1 1
+net mux-out mux2.0.out => scale.0.in
+setp scale.0.gain 10
+setp scale.0.offset 0.5
+net output-float scale.0.out

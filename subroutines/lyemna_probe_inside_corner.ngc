@@ -1,0 +1,29 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - inside corner (pocket or fixture corner).
+;   #1..#12 shared settings (see lyemna_probe_begin.ngc)
+;   #13 X direction toward the X wall: 1 or -1
+;   #14 Y direction toward the Y wall: 1 or -1
+; Start: in the pocket near the corner, already lowered to measuring
+; depth, within the search distance of both walls. Comes back to the start.
+
+o<lyemna_probe_inside_corner> sub
+  M73
+  o<lyemna_probe_begin> call [#1] [#2] [#3] [#4] [#5] [#6] [#7] [#8] [#9] [#10] [#11] [#12]
+  #<xdir> = #13
+  #<ydir> = #14
+  #<x0> = #5420
+  #<y0> = #5421
+  #<z0> = #5422
+
+  o<lyemna_probe_touch> call [0] [#<xdir>] [#<_lp_search>]
+  #<x_edge> = [#<_value> + #<xdir> * #<_lp_r>]
+  o<lyemna_probe_goto> call [#<x0>] [#<y0>] [#<z0>]
+  o<lyemna_probe_touch> call [1] [#<ydir>] [#<_lp_search>]
+  #<y_edge> = [#<_value> + #<ydir> * #<_lp_r>]
+  o<lyemna_probe_goto> call [#<x0>] [#<y0>] [#<z0>]
+
+  o<lyemna_probe_set> call [#<x_edge>] [#<y_edge>] [0] [1] [1] [0]
+  (DEBUG, PROBE|op=inside_corner|x=#<x_edge>|y=#<y_edge>)
+o<lyemna_probe_inside_corner> endsub
+M2

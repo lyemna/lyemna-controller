@@ -1,0 +1,22 @@
+# work_lamp.hal: made on the Lyemna HAL node page.
+# A complete HAL file: it loads what its nodes need. To use it, name it
+# in the ini's [HAL] section in place of EL7_machine.hal:
+#   HALFILE = work_lamp.hal
+
+# --- loaded for the nodes below (kept by the HAL node page) ---
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS num_dio=6
+loadusr -W lcec_conf ethercat-conf.xml
+loadrt lcec
+
+addf lcec.read-all            servo-thread
+addf motion-command-handler   servo-thread
+addf motion-controller        servo-thread
+addf lcec.write-all           servo-thread
+# --- end of the loaded part ---
+
+# --- added on the HAL node page ---
+loadrt toggle count=1
+addf toggle.0 servo-thread
+net lcec-0-8-din-3 lcec.0.8.din-3 => toggle.0.in
+net toggle-0-out toggle.0.out => lcec.0.6.dout-7

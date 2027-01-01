@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+#
+# esp32_push_button.hal: a push button on the ESP32 test board turns an
+# LED on, the next press turns it off (a toggle), as a first HAL node
+# graph with real parts. Test only: nothing here touches the machine.
+#
+# Wiring (docs/user/esp32-io.md):
+#   push button  GPIO 7 (esp1.in-01)  ->  button  ->  GND
+#   LED          GPIO 15 (esp1.out-01) -> 220 ohm -> LED long leg,
+#                                         LED short leg -> GND
+# It joins esp32_io.hal's standard signals (esp1-in-01, esp1-out-01)
+# instead of netting the pins again: a pin is on one signal only.
+#
+# Needs esp32_io.hal first (it makes the esp1 pins and signals). In
+# lyemna_sim.ini:
+#   POSTGUI_HALFILE = esp32_io.hal
+#   POSTGUI_HALFILE = examples/hal/esp32_push_button/esp32_push_button.hal
+# Open it in the HAL section (Open HAL file...) to see it as nodes, and
+# turn on Live values while you press the button.
+
+# The toggle: named, so it never clashes with another file's toggle.0.
+loadrt toggle names=esp-toggle
+addf esp-toggle servo-thread
+
+# The button (on while pressed) flips the toggle on each press...
+net esp1-in-01 esp-toggle.in
+# ...and the toggle's state lights the LED (its writer from now on).
+net esp1-out-01 esp-toggle.out

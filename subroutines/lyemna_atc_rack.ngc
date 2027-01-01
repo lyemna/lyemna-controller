@@ -1,0 +1,19 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - rack: #1 = 1 extend, 0 = retract (when the rack moves at
+; all - Settings > ATC > Rack moves out). Called at Safe Z only.
+; M64/M65, not M62/M63: those wait for the next motion and a G4 wait isn't
+; one, so the rack would only move after the wait (or never, for M26/M23
+; from MDI). M64/M65 still wait for the move before them to finish.
+
+o<lyemna_atc_rack> sub
+  o100 if [#<_atc_use_rack> NE 0]
+    o110 if [#1 NE 0]
+      M64 P#<_atc_rack_output>
+    o110 else
+      M65 P#<_atc_rack_output>
+    o110 endif
+    G4 P#<_atc_rack_time>
+  o100 endif
+o<lyemna_atc_rack> endsub
+M2

@@ -1,0 +1,19 @@
+{
+  "id": "coo_button",
+  "name": "Coolant",
+  "version": "1.0.2",
+  "description": "A big button that switches the coolant on and off, and shows its state.",
+  "author": "Mohamed Bakhouche, Lyemna (lyemna.com)",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://lyemna.com",
+  "api_version": 1,
+  "entry": "myPlugin.py",
+  "icon": "icon.svg",
+  "permissions": [
+    "coolant",
+    "status"
+  ],
+  "settings": {
+    "button_height": 80
+  }
+}

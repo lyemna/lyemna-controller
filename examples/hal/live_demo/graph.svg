@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="332" viewBox="0 0 816 332" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="32" font-size="18" font-weight="bold" fill="#1d2733">live_demo.hal</text>
+<text x="30.0" y="52" font-size="12" fill="#5d6b7a">HAL nodes and wires, drawn from the .hal file (tools/make_hal_example_diagrams.py). Wire labels are signal names.</text>
+<path d="M204.0,108.0 C279.0,108.0 279.0,206.0 354.0,206.0" fill="none" stroke="#2f6fb0" stroke-width="2"/>
+<text x="210.0" y="103.0" font-size="10" fill="#2f6fb0">demo-wave</text>
+<path d="M204.0,128.0 C279.0,128.0 279.0,118.0 354.0,118.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="210.0" y="123.0" font-size="10" fill="#2e9d5b">demo-clock</text>
+<line x1="481.8" y1="226.0" x2="517.8" y2="226.0" stroke="#2e9d5b" stroke-width="2"/>
+<text x="521.8" y="230.0" font-size="10" fill="#2e9d5b">demo-positive</text>
+<line x1="481.8" y1="206.0" x2="517.8" y2="206.0" stroke="#2f6fb0" stroke-width="2"/>
+<text x="521.8" y="210.0" font-size="10" fill="#2f6fb0">demo-size</text>
+<line x1="518.1" y1="118.0" x2="554.1" y2="118.0" stroke="#2e9d5b" stroke-width="2"/>
+<text x="558.1" y="122.0" font-size="10" fill="#2e9d5b">demo-blink</text>
+<rect x="30.0" y="70.0" width="174.0" height="72.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M30.0,96.0 V76.0 Q30.0,70.0 36.0,70.0 H198.0 Q204.0,70.0 204.0,76.0 V96.0 Z" fill="#2f6f9f"/>
+<text x="40.0" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">siggen.0  (siggen)</text>
+<circle cx="30.0" cy="108.0" r="4" fill="#2f6fb0"/>
+<text x="40.0" y="112.0" font-size="12" fill="#1d2733">frequency = 0.2</text>
+<circle cx="30.0" cy="128.0" r="4" fill="#2f6fb0"/>
+<text x="40.0" y="132.0" font-size="12" fill="#1d2733">amplitude = 10</text>
+<circle cx="204.0" cy="108.0" r="4" fill="#2f6fb0"/>
+<text x="194.0" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">sine</text>
+<circle cx="204.0" cy="128.0" r="4" fill="#2e9d5b"/>
+<text x="194.0" y="132.0" font-size="12" fill="#1d2733" text-anchor="end">clock</text>
+<rect x="354.0" y="168.0" width="127.8" height="72.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M354.0,194.0 V174.0 Q354.0,168.0 360.0,168.0 H475.8 Q481.8,168.0 481.8,174.0 V194.0 Z" fill="#2f6f9f"/>
+<text x="364.0" y="186.0" font-size="13" font-weight="bold" fill="#ffffff">abs.0  (abs)</text>
+<circle cx="354.0" cy="206.0" r="4" fill="#2f6fb0"/>
+<text x="364.0" y="210.0" font-size="12" fill="#1d2733">in</text>
+<circle cx="481.8" cy="206.0" r="4" fill="#2f6fb0"/>
+<text x="471.8" y="210.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<circle cx="481.8" cy="226.0" r="4" fill="#2e9d5b"/>
+<text x="471.8" y="230.0" font-size="12" fill="#1d2733" text-anchor="end">is-positive</text>
+<rect x="354.0" y="80.0" width="164.1" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M354.0,106.0 V86.0 Q354.0,80.0 360.0,80.0 H512.1 Q518.1,80.0 518.1,86.0 V106.0 Z" fill="#2f6f9f"/>
+<text x="364.0" y="98.0" font-size="13" font-weight="bold" fill="#ffffff">toggle.0  (toggle)</text>
+<circle cx="354.0" cy="118.0" r="4" fill="#2e9d5b"/>
+<text x="364.0" y="122.0" font-size="12" fill="#1d2733">in</text>
+<circle cx="518.1" cy="118.0" r="4" fill="#2e9d5b"/>
+<text x="508.1" y="122.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<rect x="30.0" y="269.0" width="14" height="14" rx="3" fill="#2f6f9f"/>
+<text x="52.0" y="280.0" font-size="12" fill="#5d6b7a">this example&#x27;s components</text>
+</svg>

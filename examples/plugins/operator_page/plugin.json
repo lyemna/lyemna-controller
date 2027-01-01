@@ -1,0 +1,22 @@
+{
+  "id": "operator_page",
+  "name": "Operator",
+  "version": "1.1.1",
+  "description": "Example sidebar page made from the app's own widgets: the DRO, a G-code editor to run MDI lines one by one, and coolant and Safe Z buttons.",
+  "author": "Mohamed Bakhouche, Lyemna (lyemna.com)",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://lyemna.com",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "icon": "icon.svg",
+  "page_layout": "full",
+  "permissions": [
+    "status",
+    "coolant",
+    "mdi"
+  ],
+  "settings": {
+    "safe_z": "G53 G0 Z0",
+    "script": "G21 G90\n(Tap a line, then Run Line)\nG0 X0 Y0\nG0 Z5\n"
+  }
+}

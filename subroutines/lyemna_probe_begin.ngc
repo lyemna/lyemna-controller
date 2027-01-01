@@ -1,0 +1,45 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing - common start of every lyemna_probe_* routine.
+;
+; Takes the shared settings #1..#12 (same order in every routine, built by
+; cnc_ui/probing.py), checks them and the tool, and stores them as the
+; #<_lp_*> globals the helper routines use. Stops before anything moves
+; when something is wrong.
+;   #1 tip diameter     #2 search distance   #3 latch distance
+;   #4 fast feed        #5 slow feed         #6 travel feed
+;   #7 XY clearance     #8 Z clearance       #9 probe depth
+;   #10 1 = set X/Y work offset   #11 1 = set Z work offset
+;   #12 probe tool number
+; Leaves G21 G90 G94 and the spindle off; the calling routine's M73
+; restores the modal state when it returns.
+
+o<lyemna_probe_begin> sub
+  o100 if [#1 LT 0 OR #2 LE 0 OR #3 LE 0 OR #4 LE 0 OR #5 LE 0 OR #6 LE 0]
+    (abort, Probe: invalid settings - check them on the Probe page)
+  o100 endif
+  o101 if [#7 LE 0 OR #8 LE 0 OR #9 LE 0 OR #5 GE #4 OR [#3 * 2] GE #2]
+    (abort, Probe: invalid settings - check them on the Probe page)
+  o101 endif
+  o102 if [#5400 NE #12]
+    (abort, Probe: the probe is not the tool in the spindle - load it first)
+  o102 endif
+
+  #<_lp_tip> = #1
+  #<_lp_r> = [#1 / 2]
+  #<_lp_search> = #2
+  #<_lp_latch> = #3
+  #<_lp_fast> = #4
+  #<_lp_slow> = #5
+  #<_lp_travel> = #6
+  #<_lp_xy_clear> = #7
+  #<_lp_z_clear> = #8
+  #<_lp_depth> = #9
+  #<_lp_set_xy> = #10
+  #<_lp_set_z> = #11
+
+  ; Never probe with the spindle turning.
+  M5
+  G21 G90 G94 G40
+o<lyemna_probe_begin> endsub
+M2

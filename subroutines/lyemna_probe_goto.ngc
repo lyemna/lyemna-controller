@@ -1,0 +1,16 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing helper - protected travel to work position X#1 Y#2 Z#3.
+; G38.3 stops the move on any contact (the part, a clamp); the routine
+; then aborts instead of carrying on from the wrong place. Callers move
+; Z and XY in separate calls, never diagonally down.
+
+o<lyemna_probe_goto> sub
+  o100 if [ABS[#1 - #5420] + ABS[#2 - #5421] + ABS[#3 - #5422] GT 0.0001]
+    G90 G38.3 X#1 Y#2 Z#3 F#<_lp_travel>
+    o110 if [#5070 EQ 1]
+      (abort, Probe: unexpected contact during a travel move - stopped)
+    o110 endif
+  o100 endif
+o<lyemna_probe_goto> endsub
+M2

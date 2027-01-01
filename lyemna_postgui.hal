@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+# Loaded after the UI starts ([HAL]POSTGUI_HALFILE) - pins the UI creates
+# (lyemna-ui.*) only exist from then on.
+
+# MPG status badge in the top bar: ON while the ESP32 pendant is
+# connected (pendant.connected, from pendant.hal - loaded before this file).
+net mpg-connected  pendant.connected  => lyemna-ui.mpg-on

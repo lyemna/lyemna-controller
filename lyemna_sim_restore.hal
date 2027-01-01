@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+# Simulator only. Load after LIB:basic_sim.tcl.
+#
+# Lets the UI put the tool back where it was last session
+# (cnc_ui/sim_position.py). Home switches: lyemna_sim_homing.tcl.
+#
+# While the machine is off, basic_sim holds each joint's position by
+# feeding J<n>_mux's output back into its own in0. A mux (J<n>_restore)
+# is inserted into that loop: sel0=0 passes the held value through
+# unchanged (normal behaviour); sel0=1 replaces it with in1. At startup the
+# UI sets in1 to the saved position and pulses sel0, so the held position -
+# and motor-pos-fb - become the saved one. Never used on the real machine.
+#
+# mux4, not mux2: basic_sim already loads mux2 and a realtime component
+# can only be loaded once. Only in0/in1/sel0 are used.
+
+loadrt mux4 names=J0_restore,J1_restore,J2_restore
+addf J0_restore servo-thread
+addf J1_restore servo-thread
+addf J2_restore servo-thread
+
+unlinkp J0_mux.in0
+unlinkp J1_mux.in0
+unlinkp J2_mux.in0
+
+net J0:pos-fb => J0_restore.in0
+net J1:pos-fb => J1_restore.in0
+net J2:pos-fb => J2_restore.in0
+
+net J0:pos-hold J0_restore.out => J0_mux.in0
+net J1:pos-hold J1_restore.out => J1_mux.in0
+net J2:pos-hold J2_restore.out => J2_mux.in0
+

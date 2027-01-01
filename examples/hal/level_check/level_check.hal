@@ -1,0 +1,23 @@
+# level_check.hal: made on the Lyemna HAL node page.
+# To use it, name it in the ini's [HAL] section after the machine's HAL file:
+#   HALFILE = level_check.hal
+# (or POSTGUI_HALFILE when it uses halui or screen pins).
+
+# --- added on the HAL node page ---
+newsig level float
+sets level 15
+newsig enable bit
+sets enable 1
+loadrt wcomp count=1
+addf wcomp.0 servo-thread
+loadrt and2 count=1
+addf and2.0 servo-thread
+newsig in-range bit
+newsig too-high bit
+setp wcomp.0.min 10
+setp wcomp.0.max 20
+net level wcomp.0.in
+net in-window wcomp.0.out => and2.0.in0
+net enable and2.0.in1
+net in-range and2.0.out
+net too-high wcomp.0.over

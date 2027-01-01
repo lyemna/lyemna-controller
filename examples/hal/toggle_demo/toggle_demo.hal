@@ -1,0 +1,20 @@
+# toggle_demo.hal: made on the Lyemna HAL node page.
+# To use it, name it in the ini's [HAL] section after the machine's HAL file:
+#   HALFILE = toggle_demo.hal
+# (or POSTGUI_HALFILE when it uses halui or screen pins).
+
+# --- added on the HAL node page ---
+newsig button bit
+sets button 0
+loadrt toggle count=2
+addf toggle.0 servo-thread
+newsig lamp bit
+net button toggle.0.in
+net lamp toggle.0.out
+loadrt siggen num_chan=1
+addf siggen.0.update servo-thread
+addf toggle.1 servo-thread
+newsig blink bit
+setp siggen.0.frequency 1
+net clock siggen.0.clock => toggle.1.in
+net blink toggle.1.out

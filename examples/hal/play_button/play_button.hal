@@ -1,0 +1,9 @@
+# play_button.hal: made on the Lyemna HAL node page.
+# To use it, name it in the ini's [HAL] section after the machine's HAL file:
+#   HALFILE = play_button.hal
+# (or POSTGUI_HALFILE when it uses halui or screen pins).
+
+# --- added on the HAL node page ---
+newsig start bit
+sets start 0
+net start halui.program.run

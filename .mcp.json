@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lyemna": {
+      "command": "python3",
+      "args": ["builtin_plugins/cad_kernel/mcp_server.py"]
+    }
+  }
+}

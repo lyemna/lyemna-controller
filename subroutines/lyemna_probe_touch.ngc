@@ -1,0 +1,40 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing helper - one measured touch along one axis.
+;   #1 axis: 0 X, 1 Y, 2 Z    #2 direction: 1 or -1    #3 max travel
+; Fast touch, back off to the latch distance from the trip point, slow
+; touch, back off again. G38.2 itself stops with an error when there is no
+; contact within the travel. Returns the slow trip point (probe tip center,
+; current work coordinates) - no tip compensation here.
+; Absolute moves only (G90), so an abort never leaves G91 behind.
+
+o<lyemna_probe_touch> sub
+  #<dir> = #2
+  #<latch> = #<_lp_latch>
+  o100 if [#<dir> NE 1 AND #<dir> NE -1]
+    (abort, Probe: bad touch direction)
+  o100 endif
+
+  o110 if [#1 EQ 0]
+    G90 G38.2 X[#5420 + #<dir> * #3] F#<_lp_fast>
+    G1 X[#5061 - #<dir> * #<latch>] F#<_lp_travel>
+    G38.2 X[#5420 + #<dir> * #<latch> * 2] F#<_lp_slow>
+    #<trip> = #5061
+    G1 X[#<trip> - #<dir> * #<latch>] F#<_lp_travel>
+  o110 elseif [#1 EQ 1]
+    G90 G38.2 Y[#5421 + #<dir> * #3] F#<_lp_fast>
+    G1 Y[#5062 - #<dir> * #<latch>] F#<_lp_travel>
+    G38.2 Y[#5421 + #<dir> * #<latch> * 2] F#<_lp_slow>
+    #<trip> = #5062
+    G1 Y[#<trip> - #<dir> * #<latch>] F#<_lp_travel>
+  o110 elseif [#1 EQ 2]
+    G90 G38.2 Z[#5422 + #<dir> * #3] F#<_lp_fast>
+    G1 Z[#5063 - #<dir> * #<latch>] F#<_lp_travel>
+    G38.2 Z[#5422 + #<dir> * #<latch> * 2] F#<_lp_slow>
+    #<trip> = #5063
+    G1 Z[#<trip> - #<dir> * #<latch>] F#<_lp_travel>
+  o110 else
+    (abort, Probe: bad touch axis)
+  o110 endif
+o<lyemna_probe_touch> endsub [#<trip>]
+M2

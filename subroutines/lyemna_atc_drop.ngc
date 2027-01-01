@@ -1,0 +1,30 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - put the tool in the spindle back in rack pocket #1.
+; From Safe Z: over the pocket (or, for a fork rack, beside it by the
+; slide-out distance), down to Pocket Z, slide into the fork, open the
+; drawbar and check it opened - rising with the tool still clamped would
+; pull the rack - and rise. With a tool sensor, the drawbar then closes
+; on the empty spindle to check the tool really stayed in the pocket (a
+; holder stuck in the taper would hit the next pocket); the pick-up opens
+; it again. lyemna_m6.ngc closes it when there is no pick-up.
+
+o<lyemna_atc_drop> sub
+  #<x> = [#<_atc_p1_x> + [#1 - 1] * #<_atc_pitch_x>]
+  #<y> = [#<_atc_p1_y> + [#1 - 1] * #<_atc_pitch_y>]
+  G53 G0 Z#<_atc_z_safe>
+  G53 G0 X#<x> Y[#<y> + #<_atc_slide_y>]
+  G53 G0 Z[#<_atc_z_engage> + #<_atc_z_clear>]
+  G53 G1 Z#<_atc_z_engage> F#<_atc_engage_feed>
+  o100 if [#<_atc_slide_y> NE 0]
+    G53 G1 Y#<y> F#<_atc_engage_feed>
+  o100 endif
+  o<lyemna_atc_clamp> call [0]
+  o<lyemna_atc_check> call [1] [2] [0] [#1]
+  G53 G0 Z#<_atc_z_safe>
+  o110 if [#<_atc_sensor_tool> GE 0]
+    o<lyemna_atc_clamp> call [1]
+    o<lyemna_atc_check> call [3] [3] [0] [#1]
+  o110 endif
+o<lyemna_atc_drop> endsub
+M2

@@ -1,0 +1,16 @@
+{
+  "id": "cad_kernel",
+  "name": "CAD Kernel",
+  "version": "0.65.0",
+  "description": "Adds 3D to the Design page: the part as an exact solid (OpenCASCADE, the FreeCAD kernel) in the left column, and Export STEP to step_files. Uses the kernel installed once for the machine (Linux: sudo python3 tools/install_cad_kernel.py, about 1 GB); on Windows, Install Kernel.",
+  "author": "Mohamed Bakhouche, Lyemna (lyemna.com)",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://lyemna.com",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "icon": "icon.svg",
+  "permissions": [
+    "design",
+    "cam"
+  ]
+}

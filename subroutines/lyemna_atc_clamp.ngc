@@ -1,0 +1,18 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - drawbar: #1 = 1 clamp (valve off), 0 = unclamp (valve on).
+; M64/M65 switch once the move before them has finished, then the wait
+; gives the drawbar time to act before the next move. Not M62/M63: those
+; wait for the next *move* (a G4 isn't one), so the valve switched as the
+; spindle started to rise or slide, after the wait (seen on the sim).
+
+o<lyemna_atc_clamp> sub
+  o100 if [#1 NE 0]
+    M65 P#<_atc_clamp_output>
+    G4 P#<_atc_clamp_time>
+  o100 else
+    M64 P#<_atc_clamp_output>
+    G4 P#<_atc_unclamp_time>
+  o100 endif
+o<lyemna_atc_clamp> endsub
+M2

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e6edf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- part design: set square and pencil -->
+  <path d="M3 21V5l16 16z"/>
+  <path d="M6.5 17.5v-4l4 4z"/>
+  <path d="M14.5 3.5l3 3-7 7-3.5.5.5-3.5z"/>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="410" viewBox="0 0 1020 410" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="32" font-size="18" font-weight="bold" fill="#1d2733">level_check.hal</text>
+<text x="30.0" y="52" font-size="12" fill="#5d6b7a">HAL nodes and wires, drawn from the .hal file (tools/make_hal_example_diagrams.py). Wire labels are signal names.</text>
+<path d="M140.0,108.0 C215.0,108.0 215.0,196.0 290.0,196.0" fill="none" stroke="#2f6fb0" stroke-width="2"/>
+<text x="146.0" y="103.0" font-size="10" fill="#2f6fb0">level</text>
+<path d="M400.0,108.0 C494.1,108.0 494.1,172.0 588.1,172.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="406.0" y="103.0" font-size="10" fill="#2e9d5b">enable</text>
+<path d="M720.2,152.0 C795.2,152.0 795.2,162.0 870.2,162.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="726.2" y="147.0" font-size="10" fill="#2e9d5b">in-range</text>
+<path d="M438.1,216.0 C513.1,216.0 513.1,260.0 588.1,260.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="444.1" y="211.0" font-size="10" fill="#2e9d5b">too-high</text>
+<path d="M438.1,196.0 C513.1,196.0 513.1,152.0 588.1,152.0" fill="none" stroke="#2e9d5b" stroke-width="2"/>
+<text x="444.1" y="191.0" font-size="10" fill="#2e9d5b">in-window</text>
+<rect x="290.0" y="158.0" width="148.1" height="92.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M290.0,184.0 V164.0 Q290.0,158.0 296.0,158.0 H432.1 Q438.1,158.0 438.1,164.0 V184.0 Z" fill="#2f6f9f"/>
+<text x="300.0" y="176.0" font-size="13" font-weight="bold" fill="#ffffff">wcomp.0  (wcomp)</text>
+<circle cx="290.0" cy="196.0" r="4" fill="#2f6fb0"/>
+<text x="300.0" y="200.0" font-size="12" fill="#1d2733">in</text>
+<circle cx="290.0" cy="216.0" r="4" fill="#2f6fb0"/>
+<text x="300.0" y="220.0" font-size="12" fill="#1d2733">min = 10</text>
+<circle cx="290.0" cy="236.0" r="4" fill="#2f6fb0"/>
+<text x="300.0" y="240.0" font-size="12" fill="#1d2733">max = 20</text>
+<circle cx="438.1" cy="196.0" r="4" fill="#2e9d5b"/>
+<text x="428.1" y="200.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<circle cx="438.1" cy="216.0" r="4" fill="#2e9d5b"/>
+<text x="428.1" y="220.0" font-size="12" fill="#1d2733" text-anchor="end">over</text>
+<rect x="588.1" y="114.0" width="132.1" height="72.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M588.1,140.0 V120.0 Q588.1,114.0 594.1,114.0 H714.2 Q720.2,114.0 720.2,120.0 V140.0 Z" fill="#2f6f9f"/>
+<text x="598.1" y="132.0" font-size="13" font-weight="bold" fill="#ffffff">and2.0  (and2)</text>
+<circle cx="588.1" cy="152.0" r="4" fill="#2e9d5b"/>
+<text x="598.1" y="156.0" font-size="12" fill="#1d2733">in0</text>
+<circle cx="588.1" cy="172.0" r="4" fill="#2e9d5b"/>
+<text x="598.1" y="176.0" font-size="12" fill="#1d2733">in1</text>
+<circle cx="720.2" cy="152.0" r="4" fill="#2e9d5b"/>
+<text x="710.2" y="156.0" font-size="12" fill="#1d2733" text-anchor="end">out</text>
+<rect x="30.0" y="70.0" width="110.0" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M30.0,96.0 V76.0 Q30.0,70.0 36.0,70.0 H134.0 Q140.0,70.0 140.0,76.0 V96.0 Z" fill="#b7791f"/>
+<text x="40.0" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">level</text>
+<circle cx="140.0" cy="108.0" r="4" fill="#2f6fb0"/>
+<text x="130.0" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">value</text>
+<rect x="290.0" y="70.0" width="110.0" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M290.0,96.0 V76.0 Q290.0,70.0 296.0,70.0 H394.0 Q400.0,70.0 400.0,76.0 V96.0 Z" fill="#b7791f"/>
+<text x="300.0" y="88.0" font-size="13" font-weight="bold" fill="#ffffff">enable</text>
+<circle cx="400.0" cy="108.0" r="4" fill="#2e9d5b"/>
+<text x="390.0" y="112.0" font-size="12" fill="#1d2733" text-anchor="end">value</text>
+<rect x="870.2" y="124.0" width="110.0" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M870.2,150.0 V130.0 Q870.2,124.0 876.2,124.0 H974.2 Q980.2,124.0 980.2,130.0 V150.0 Z" fill="#b04a4a"/>
+<text x="880.2" y="142.0" font-size="13" font-weight="bold" fill="#ffffff">in-range</text>
+<circle cx="870.2" cy="162.0" r="4" fill="#2e9d5b"/>
+<text x="880.2" y="166.0" font-size="12" fill="#1d2733">value</text>
+<rect x="588.1" y="222.0" width="110.0" height="52.0" rx="6" fill="#f4f7fa" stroke="#b9c4cf"/>
+<path d="M588.1,248.0 V228.0 Q588.1,222.0 594.1,222.0 H692.1 Q698.1,222.0 698.1,228.0 V248.0 Z" fill="#b04a4a"/>
+<text x="598.1" y="240.0" font-size="13" font-weight="bold" fill="#ffffff">too-high</text>
+<circle cx="588.1" cy="260.0" r="4" fill="#2e9d5b"/>
+<text x="598.1" y="264.0" font-size="12" fill="#1d2733">value</text>
+<rect x="30.0" y="303.0" width="14" height="14" rx="3" fill="#2f6f9f"/>
+<text x="52.0" y="314.0" font-size="12" fill="#5d6b7a">this example&#x27;s components</text>
+<rect x="30.0" y="325.0" width="14" height="14" rx="3" fill="#b7791f"/>
+<text x="52.0" y="336.0" font-size="12" fill="#5d6b7a">Input node: a signal you set (Set 1 / Set 0 / Press)</text>
+<rect x="30.0" y="347.0" width="14" height="14" rx="3" fill="#b04a4a"/>
+<text x="52.0" y="358.0" font-size="12" fill="#5d6b7a">Output node</text>
+</svg>

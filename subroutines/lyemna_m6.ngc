@@ -1,0 +1,138 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna tool change - the M6 remap:
+;   [RS274NGC] REMAP = M6 modalgroup=6 ngc=lyemna_m6
+; Settings: lyemna_atc_settings.ngc, written by the UI (Settings > ATC);
+; each tool's pocket: lyemna_atc_pocket.ngc, written from the tool table.
+; All moves are G53 (machine coordinates) with the tool length offset off.
+;
+; Automatic mode: a tool lives in the rack pocket its tool table pocket
+; (P 1..pockets) names. The current tool goes back to its pocket, the new
+; one comes out of its pocket.
+; A tool without a pocket (e.g. the probe), or any tool in Manual mode, is
+; swapped by hand: the machine stops at the change position (M0) and the
+; UI shows what to do; Cycle Start / Continue goes on.
+; The program sets the new tool's offset after M6 (G43), as usual - unless
+; Settings > TLS measures it after the change, which also applies G43.
+;
+; Inside this routine "M6" is LinuxCNC's own tool change: it only records
+; the new tool once the hardware is done.
+
+o<lyemna_m6> sub
+  o<lyemna_atc_settings> call
+  #<old> = #<_current_tool>
+  #<new> = #<_selected_tool>
+  o100 if [#<new> EQ #<old>]
+    M6
+    o<lyemna_m6> return
+  o100 endif
+  o101 if [#<new> LT 0]
+    (abort, Tool change: no tool selected - use T before M6)
+  o101 endif
+
+  ; The UI draws the tool's trace in the tool change colour from here to
+  ; op=end. M66 (read an input, no wait) first makes the interpreter wait
+  ; for the moves before M6: a message goes out as soon as the moves before
+  ; it are queued, and they must keep their own colour.
+  M66 E0 L0
+  (DEBUG, ATC|op=start)
+
+  ; Put back after the change.
+  #<was_incremental> = #<_incremental>
+  #<was_imperial> = #<_imperial>
+  #<feed> = #<_feed>
+
+  #<spinning> = #<_spindle_on>
+  M5
+  M9
+  o110 if [#<spinning> NE 0 AND #<_atc_spindle_stop_time> GT 0]
+    G4 P#<_atc_spindle_stop_time>
+  o110 endif
+  G21 G90 G94 G40 G49
+  G53 G0 Z#<_atc_z_safe>
+
+  ; The spindle must hold what the controller thinks before anything goes
+  ; near the rack: a tool in a spindle the controller thinks is empty would
+  ; crash into the holder it goes to pick up (lyemna_atc_check.ngc; nothing
+  ; is checked when no sensor is wired).
+  o115 if [#<old> GT 0]
+    o<lyemna_atc_check> call [2] [1] [#<old>] [0]
+  o115 else
+    o<lyemna_atc_check> call [3] [1] [0] [0]
+  o115 endif
+
+  ; Rack pockets (0 = not in the rack), then 1 = goes through the rack,
+  ; 0 = changed by hand (no tool = nothing to do).
+  o<lyemna_atc_pocket> call [#<old>]
+  #<old_pocket> = #<_value>
+  o<lyemna_atc_pocket> call [#<new>]
+  #<new_pocket> = #<_value>
+  #<old_rack> = 0
+  #<new_rack> = 0
+  o120 if [#<_atc_auto> NE 0 AND #<old> GT 0 AND #<old_pocket> GT 0 AND #<old_pocket> LE #<_atc_pockets>]
+    #<old_rack> = 1
+  o120 endif
+  o121 if [#<_atc_auto> NE 0 AND #<new> GT 0 AND #<new_pocket> GT 0 AND #<new_pocket> LE #<_atc_pockets>]
+    #<new_rack> = 1
+  o121 endif
+  #<old_hand> = 0
+  o122 if [#<old> GT 0 AND #<old_rack> EQ 0]
+    #<old_hand> = 1
+  o122 endif
+  #<new_hand> = 0
+  o123 if [#<new> GT 0 AND #<new_rack> EQ 0]
+    #<new_hand> = 1
+  o123 endif
+
+  ; Old tool by hand first - and the new one in the same stop when it's
+  ; also by hand.
+  o130 if [#<old_hand> NE 0]
+    o131 if [#<new_hand> NE 0]
+      o<lyemna_atc_manual> call [#<old>] [#<new>]
+      #<new_hand> = 0
+    o131 else
+      o<lyemna_atc_manual> call [#<old>] [0]
+    o131 endif
+  o130 endif
+
+  o140 if [#<old_rack> NE 0 OR #<new_rack> NE 0]
+    o<lyemna_atc_rack> call [1]
+    o141 if [#<old_rack> NE 0]
+      o<lyemna_atc_drop> call [#<old_pocket>]
+    o141 endif
+    o142 if [#<new_rack> NE 0]
+      o<lyemna_atc_pick> call [#<new_pocket>] [#<new>]
+    o142 else
+      ; Nothing to pick up: close the drawbar on the empty spindle.
+      o<lyemna_atc_clamp> call [1]
+    o142 endif
+    G53 G0 Z#<_atc_z_safe>
+    o<lyemna_atc_rack> call [0]
+  o140 endif
+
+  o150 if [#<new_hand> NE 0]
+    o<lyemna_atc_manual> call [0] [#<new>]
+  o150 endif
+
+  G53 G0 Z#<_atc_z_safe>
+  M6
+  ; M6 waits for every move: the change is over here (a TLS measure after
+  ; it has its own colour).
+  (DEBUG, ATC|op=end)
+
+  ; Settings > TLS > Measure after tool change: the new tool's length
+  ; (lyemna_tls.ngc writes it to the table and applies G43).
+  o<lyemna_tls_settings> call
+  o155 if [#<_tls_measure_after_m6> NE 0 AND #<new> GT 0]
+    o<lyemna_tls> call [0]
+  o155 endif
+
+  o160 if [#<was_imperial> NE 0]
+    G20
+  o160 endif
+  o161 if [#<was_incremental> NE 0]
+    G91
+  o161 endif
+  F#<feed>
+o<lyemna_m6> endsub
+M2

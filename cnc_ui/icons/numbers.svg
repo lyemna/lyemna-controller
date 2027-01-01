@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e6edf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- numbers: "123", the edge and corner numbers -->
+  <path d="M2.5 8.2L4.8 6v12"/>
+  <path d="M8.6 8.4a3 2.6 0 0 1 6 .2c0 2.6-6 5.4-6 9.4h6.2"/>
+  <path d="M17 6h5l-2.8 4.4a3.4 3.6 0 1 1-2.6 6.2"/>
+</svg>

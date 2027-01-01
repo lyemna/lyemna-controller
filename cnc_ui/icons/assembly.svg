@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e6edf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- assembly: two blocks put together -->
+  <path d="M7.5 3l5 2.8v5.6l-5 2.8-5-2.8V5.8z"/>
+  <path d="M2.5 5.8l5 2.8 5-2.8"/>
+  <path d="M7.5 8.6v5.6"/>
+  <path d="M16.5 9.8l5 2.8v5.6l-5 2.8-5-2.8v-5.6z"/>
+  <path d="M11.5 12.6l5 2.8 5-2.8"/>
+  <path d="M16.5 15.4V21"/>
+</svg>

@@ -1,0 +1,41 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna ATC - check the spindle's drawbar sensors ([ATC] in the ini,
+; written into lyemna_atc_settings.ngc; -1 = not wired, nothing checked).
+;   #1 expected state: 1 = drawbar open, 2 = clamped on a tool,
+;      3 = clamped empty
+;   #2 where (for the operator's message, atc.fault_message)
+;   #3 tool, #4 pocket (for the message, 0 = none)
+; Waits up to the sensor timeout for each sensor, then aborts with an
+; "ATC|op=fault" event before anything else moves. M66 also makes the
+; interpreter wait for the moves before it, so the sensors are read where
+; the spindle really is, not where read-ahead has got to.
+; The tool sensor only means something with the drawbar closed: open, the
+; drawbar sits below both "clamped" positions.
+
+o<lyemna_atc_check> sub
+  o100 if [#<_atc_sensor_drawbar> GE 0]
+    o101 if [#1 EQ 1]
+      M66 P#<_atc_sensor_drawbar> L3 Q#<_atc_sensor_timeout>
+    o101 else
+      M66 P#<_atc_sensor_drawbar> L4 Q#<_atc_sensor_timeout>
+    o101 endif
+    o102 if [#5399 LT 0]
+      (DEBUG, ATC|op=fault|where=#2|sensor=1|expect=#1|tool=#3|pocket=#4)
+      (abort, Tool change stopped: the drawbar sensor does not show the expected state - see the ATC page)
+    o102 endif
+  o100 endif
+
+  o110 if [#<_atc_sensor_tool> GE 0 AND #1 NE 1]
+    o111 if [#1 EQ 2]
+      M66 P#<_atc_sensor_tool> L3 Q#<_atc_sensor_timeout>
+    o111 else
+      M66 P#<_atc_sensor_tool> L4 Q#<_atc_sensor_timeout>
+    o111 endif
+    o112 if [#5399 LT 0]
+      (DEBUG, ATC|op=fault|where=#2|sensor=2|expect=#1|tool=#3|pocket=#4)
+      (abort, Tool change stopped: the tool sensor does not show the expected state - see the ATC page)
+    o112 endif
+  o110 endif
+o<lyemna_atc_check> endsub
+M2

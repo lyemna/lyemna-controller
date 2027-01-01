@@ -1,0 +1,20 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Lyemna probing helper - zero the active work offset on a measured point.
+;   #1..#3 measured X / Y / Z (current work coordinates)
+;   #4..#6 1 = zero that axis there
+; X/Y only when the Probe page's "Zero X/Y" is on (#<_lp_set_xy>), Z only
+; with "Zero Z" (#<_lp_set_z>). G10 L20 P0: the active G54..G59.3.
+
+o<lyemna_probe_set> sub
+  o100 if [#4 NE 0 AND #<_lp_set_xy> NE 0]
+    G10 L20 P0 X[#5420 - #1]
+  o100 endif
+  o110 if [#5 NE 0 AND #<_lp_set_xy> NE 0]
+    G10 L20 P0 Y[#5421 - #2]
+  o110 endif
+  o120 if [#6 NE 0 AND #<_lp_set_z> NE 0]
+    G10 L20 P0 Z[#5422 - #3]
+  o120 endif
+o<lyemna_probe_set> endsub
+M2

@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+# Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+#
+# esp32_stack_light.hal: an industrial stack light (signal tower) with
+# three push buttons on the ESP32 test board. The lights show the
+# machine's state, the buttons do what the screen's E-stop, Reset and
+# Run buttons do, and both work together: the lights follow LinuxCNC
+# itself, so a press on the screen lights them the same way. README.md in
+# this folder has the wiring, for three LEDs and for a real 24 V tower.
+#
+#   red      on        E-stop active
+#   red      blinking  an error in the log (until Reset or the next run)
+#   yellow   on        machine on, ready (no program running)
+#   yellow   blinking  E-stop released, machine off: press Reset
+#   green    on        program running
+#   green    blinking  program paused
+#
+#   STOP button   GPIO 9  (esp1.in-03)   E-stop, as the screen's E-stop
+#   RESET button  GPIO 10 (esp1.in-04)   E-stop reset, then machine on
+#   RUN button    GPIO 11 (esp1.in-05)   run the loaded program; resume
+#                                        it when paused
+#
+# NOT A SAFETY DEVICE. The STOP button is a software E-stop (halui), like
+# the screen's and the pendant's: the ESP32 is not realtime, and a cut
+# cable reads as "not pressed". The machine's real E-stop stays
+# hard-wired. RUN starts the loaded program: the work area must be clear.
+#
+# Lamps (README.md, wiring.svg):
+#   red LED      GPIO 17 (esp1.out-03) -> 220 ohm -> LED -> GND
+#   yellow LED   GPIO 18 (esp1.out-04) -> 220 ohm -> LED -> GND
+#   green LED    GPIO 21 (esp1.out-05) -> 220 ohm -> LED -> GND
+#   buttons      GPIO 9 / 10 / 11 -> push button -> GND
+#
+# It joins signals other files make (a pin is on one signal only):
+#   esp32_io.hal  esp1-in-03/04/05, esp1-out-03/04/05 (the board)
+#   pendant.hal   pendant-estop, pendant-on, pendant-running,
+#                 pendant-paused (halui's state), and its commands
+# so it goes after both in the ini:
+#   POSTGUI_HALFILE = examples/hal/esp32_stack_light/esp32_stack_light.hal
+#
+# pendant.hal already drives halui's E-stop, reset, on, run and resume
+# pins, and a pin has one writer: the "Commands" part takes each of
+# those pins off its pendant signal (unlinkp) and puts an OR in front,
+# the pendant on one input and the board's button on the other, so both
+# keep working.
+
+# Names, not count=, so this never clashes with another file's and2.0.
+loadrt not names=sl-not-paused,sl-not-busy,sl-not-ready,sl-not-estop
+loadrt and2 names=sl-run,sl-idle,sl-error-blink,sl-reset-blink,sl-pause-blink,sl-reset-on,sl-run-press,sl-resume-press
+loadrt or2 names=sl-busy,sl-estop-or-on,sl-red,sl-yellow,sl-green,sl-cmd-estop,sl-cmd-reset,sl-cmd-on,sl-cmd-run,sl-cmd-resume
+loadrt siggen names=sl-blink
+addf sl-blink.update servo-thread
+addf sl-busy servo-thread
+addf sl-estop-or-on servo-thread
+addf sl-not-paused servo-thread
+addf sl-not-busy servo-thread
+addf sl-not-ready servo-thread
+addf sl-not-estop servo-thread
+addf sl-run servo-thread
+addf sl-idle servo-thread
+addf sl-error-blink servo-thread
+addf sl-reset-blink servo-thread
+addf sl-pause-blink servo-thread
+addf sl-red servo-thread
+addf sl-yellow servo-thread
+addf sl-green servo-thread
+addf sl-reset-on servo-thread
+addf sl-run-press servo-thread
+addf sl-resume-press servo-thread
+addf sl-cmd-estop servo-thread
+addf sl-cmd-reset servo-thread
+addf sl-cmd-on servo-thread
+addf sl-cmd-run servo-thread
+addf sl-cmd-resume servo-thread
+
+# The blink: 1 Hz, on half a second, off half a second.
+setp sl-blink.frequency 1
+net sl-clock sl-blink.clock => sl-error-blink.in1 sl-reset-blink.in1 sl-pause-blink.in1
+
+# ---- The machine's state (halui, through pendant.hal's signals) ----
+net pendant-estop   sl-red.in0 sl-estop-or-on.in0 sl-not-estop.in
+net pendant-on      sl-idle.in0 sl-estop-or-on.in1
+net pendant-running sl-run.in0 sl-busy.in0
+net pendant-paused  sl-not-paused.in sl-busy.in1 sl-pause-blink.in0 sl-resume-press.in1
+# An error in the log, from the controller (cnc_ui/ui_hal.py).
+net sl-error        lyemna-ui.error => sl-error-blink.in0
+
+# Red: E-stop, or blinking on an error.
+net sl-error-flash  sl-error-blink.out => sl-red.in1
+
+# Yellow: on and ready (neither running nor paused), or blinking while
+# the machine is neither in E-stop nor on (it waits for Reset).
+net sl-busy         sl-busy.out => sl-not-busy.in
+net sl-not-busy     sl-not-busy.out => sl-idle.in1 sl-run-press.in1
+net sl-ready        sl-idle.out => sl-yellow.in0
+net sl-estop-or-on  sl-estop-or-on.out => sl-not-ready.in
+net sl-needs-reset  sl-not-ready.out => sl-reset-blink.in0
+net sl-reset-flash  sl-reset-blink.out => sl-yellow.in1
+
+# Green: running and not paused, or blinking while paused.
+net sl-not-paused   sl-not-paused.out => sl-run.in1
+net sl-running      sl-run.out => sl-green.in0
+net sl-pause-flash  sl-pause-blink.out => sl-green.in1
+
+# ---- The lamps: each OR writes its output signal ----
+net esp1-out-03 sl-red.out
+net esp1-out-04 sl-yellow.out
+net esp1-out-05 sl-green.out
+
+# ---- Commands: the board's buttons beside the pendant's ----
+# halui acts on a rising edge, so a held button acts once.
+unlinkp halui.estop.activate
+unlinkp halui.estop.reset
+unlinkp halui.machine.on
+unlinkp halui.program.run
+unlinkp halui.program.resume
+net pendant-estop-activate sl-cmd-estop.in0
+net pendant-estop-reset    sl-cmd-reset.in0
+net pendant-power-on       sl-cmd-on.in0
+net pendant-run            sl-cmd-run.in0
+net pendant-resume         sl-cmd-resume.in0
+
+# STOP: E-stop.
+net esp1-in-03 sl-cmd-estop.in1
+# RESET: E-stop reset at once; machine on as soon as the E-stop is
+# released while the button is still held (halui won't turn on a machine
+# in E-stop, so both can't be sent in the same cycle).
+net esp1-in-04 sl-cmd-reset.in1 sl-reset-on.in0
+net sl-not-estop    sl-not-estop.out => sl-reset-on.in1
+net sl-reset-press  sl-reset-on.out => sl-cmd-on.in1
+# RUN: run when nothing runs, resume when paused.
+net esp1-in-05 sl-run-press.in0 sl-resume-press.in0
+net sl-run-cmd      sl-run-press.out => sl-cmd-run.in1
+net sl-resume-cmd   sl-resume-press.out => sl-cmd-resume.in1
+
+net sl-estop-activate sl-cmd-estop.out => halui.estop.activate
+net sl-estop-reset    sl-cmd-reset.out => halui.estop.reset
+net sl-machine-on     sl-cmd-on.out => halui.machine.on
+net sl-program-run    sl-cmd-run.out => halui.program.run
+net sl-program-resume sl-cmd-resume.out => halui.program.resume

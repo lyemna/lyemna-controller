@@ -1,0 +1,93 @@
+{
+ "format": "lyemna-design",
+ "version": 1,
+ "name": "mounting-plate",
+ "plate": {
+  "width": 160.0,
+  "depth": 100.0,
+  "thickness": 12.0
+ },
+ "features": [
+  {
+   "kind": "outline",
+   "shape": {
+    "kind": "rect",
+    "cx": 80.0,
+    "cy": 50.0,
+    "width": 160.0,
+    "depth": 100.0,
+    "radius": 10.0,
+    "angle": 0.0
+   },
+   "name": "Rounded outline"
+  },
+  {
+   "kind": "pocket",
+   "shape": {
+    "kind": "rect",
+    "cx": 70.0,
+    "cy": 50.0,
+    "width": 60.0,
+    "depth": 44.0,
+    "radius": 6.0,
+    "angle": 0.0
+   },
+   "name": "Motor pocket",
+   "depth": 6.0
+  },
+  {
+   "kind": "through",
+   "shape": {
+    "kind": "circle",
+    "cx": 70.0,
+    "cy": 50.0,
+    "diameter": 22.0
+   },
+   "name": "Shaft"
+  },
+  {
+   "kind": "hole",
+   "shape": {
+    "kind": "circle",
+    "cx": 85.5,
+    "cy": 50.0,
+    "diameter": 3.4
+   },
+   "name": "Motor screws",
+   "through": true,
+   "pattern": {
+    "kind": "circular",
+    "count": 4,
+    "spacing": 10.0,
+    "angle": 360.0,
+    "cx": 70.0,
+    "cy": 50.0
+   }
+  },
+  {
+   "kind": "through",
+   "shape": {
+    "kind": "slot",
+    "x1": 130.0,
+    "y1": 30.0,
+    "x2": 130.0,
+    "y2": 70.0,
+    "width": 8.0
+   },
+   "name": "Adjust slot"
+  },
+  {
+   "kind": "hole",
+   "shape": {
+    "kind": "circle",
+    "cx": 12.0,
+    "cy": 12.0,
+    "diameter": 6.5
+   },
+   "name": "Corner holes",
+   "through": true,
+   "mirror_x": true,
+   "mirror_y": true
+  }
+ ]
+}

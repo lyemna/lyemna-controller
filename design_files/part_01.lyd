@@ -1,0 +1,57 @@
+{
+ "format": "lyemna-design",
+ "version": 1,
+ "name": "part_01",
+ "plate": {
+  "width": 100.0,
+  "depth": 100.0,
+  "thickness": 10.0
+ },
+ "features": [
+  {
+   "kind": "hole",
+   "shape": {
+    "kind": "circle",
+    "cx": 10.0,
+    "cy": 10.0,
+    "diameter": 8.0
+   },
+   "name": "",
+   "depth": 5.0,
+   "through": false,
+   "mirror_x": true,
+   "mirror_y": true,
+   "pattern": {
+    "kind": "circular",
+    "count": 1,
+    "spacing": 20.0,
+    "angle": 360.0,
+    "cx": 50.0,
+    "cy": 50.0
+   }
+  },
+  {
+   "kind": "through",
+   "shape": {
+    "kind": "circle",
+    "cx": 50.0,
+    "cy": 50.0,
+    "diameter": 60.0
+   },
+   "name": ""
+  },
+  {
+   "kind": "outline",
+   "shape": {
+    "kind": "rect",
+    "cx": 50.0,
+    "cy": 50.0,
+    "width": 100.0,
+    "depth": 100.0,
+    "radius": 8.0,
+    "angle": 0.0
+   },
+   "name": ""
+  }
+ ]
+}

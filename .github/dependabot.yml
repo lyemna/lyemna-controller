@@ -1,0 +1,10 @@
+# Proposes updates of the pinned GitHub Actions. The Debian image in
+# ci.yml is updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7

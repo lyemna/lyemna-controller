@@ -1,0 +1,12 @@
+; SPDX-License-Identifier: GPL-2.0-or-later WITH LicenseRef-Lyemna-Plugin-Exception
+; Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche
+; Pendant PROBE page "Probe Z" (halui MDI_COMMAND o<pendant_probe_z> call):
+; touch the top surface and zero Z in the active work offset, with the
+; settings saved on the UI's Probe page - lyemna_probe_settings.ngc, which
+; the UI writes next to this file. X/Y are never touched from here.
+
+o<pendant_probe_z> sub
+  o<lyemna_probe_settings> call
+  o<lyemna_probe_z> call [#<_lps_tip>] [#<_lps_search>] [#<_lps_latch>] [#<_lps_fast>] [#<_lps_slow>] [#<_lps_travel>] [#<_lps_xy_clear>] [#<_lps_z_clear>] [#<_lps_depth>] [0] [1] [#<_lps_probe_tool>]
+o<pendant_probe_z> endsub
+M2
