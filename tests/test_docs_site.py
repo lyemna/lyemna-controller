@@ -28,5 +28,18 @@ class DocsSiteTest(unittest.TestCase):
                     self.assertIn(DOCS, target.parents)
 
 
+    def test_manual_install_matches_the_script(self):
+        script = (DOCS.parent / "install.sh").read_text(encoding="utf-8")
+        guide = (DOCS / "INSTALL.md").read_text(encoding="utf-8")
+        manual = guide.split("### Install by hand", 1)[1].split("\n## ", 1)[0]
+        packages = re.search(r'PACKAGES="([^"]+)"', script).group(1).split()
+        command = re.search(r"--no-install-recommends(.+?)```", manual, re.S).group(1)
+        self.assertEqual(command.replace("\\", " ").split(), packages)
+        self.assertIn(re.search(r'IMPORTS="([^"]+)"', script).group(1), manual)
+        entry = re.search(r"<<DESKTOP\n(.+?)\nDESKTOP", script, re.S).group(1)
+        entry = entry.replace("$here", "$HOME/linuxcnc/configs/lyemna-controller")
+        self.assertIn(entry, re.sub(r"(?m)^   ", "", manual))
+
+
 if __name__ == "__main__":
     unittest.main()

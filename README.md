@@ -56,7 +56,9 @@ linuxcnc lyemna_sim.ini
 ```
 
 **[The installation guide](docs/INSTALL.md)** has the requirements and
-every step, from an empty computer to your own machine.
+every step, from an empty computer to your own machine. Prefer not to run a
+script? It also shows how to
+[install by hand](docs/INSTALL.md#install-by-hand-without-the-script).
 
 ## Learn more
 

@@ -4,6 +4,8 @@ Newest first. Versions come from `cnc_ui/version.py`.
 
 ## Unreleased (after 1.0.1)
 
+- **Install by hand.** The installation guide also gives every command, for
+  those who prefer not to run `install.sh`.
 - **Documentation website.** `docs/index.md` (home page) and
   `docs/_config.yml` (title, theme) let GitHub Pages publish the docs folder.
 - **3D design is built in (CAD Kernel 0.65.0).** The CAD Kernel is part of

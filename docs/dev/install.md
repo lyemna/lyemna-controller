@@ -1,7 +1,8 @@
 # Installing the UI's dependencies (Debian 13 / LinuxCNC image)
 
-For users: `docs/INSTALL.md`. `install.sh` holds the same package list and
-`.github/workflows/ci.yml` too: change all three together.
+For users: `docs/INSTALL.md`. Its "Install by hand" part, `install.sh` and
+`.github/workflows/ci.yml` hold the same package list: change them together
+(`tests/test_docs_site.py` compares the guide with the script).
 
 The UI uses Debian's PySide6 packages. Debian splits PySide6 into one
 package per Qt module, and installing PySide6 doesn't pull them all in.

@@ -57,6 +57,11 @@ while (see the
 
 ## 2. Install the controller
 
+Two ways, with the same result: with the script below, or
+[by hand](#install-by-hand-without-the-script), typing each command yourself.
+
+### With the script
+
 ```bash
 sudo apt install git
 git clone https://github.com/lyemna/lyemna-controller.git ~/linuxcnc/configs/lyemna-controller
@@ -67,7 +72,8 @@ cd ~/linuxcnc/configs/lyemna-controller
 `install.sh` checks the system, installs the missing Debian packages (it
 asks for your password for that) and adds **Lyemna Controller
 (simulation)** to the applications menu. `./install.sh --check` only says
-what is missing. Run it as your normal user, not with `sudo`.
+what is missing. Run it as your normal user, not with `sudo`. To read it
+first: `less install.sh`.
 
 Keep the folder in your home folder: the controller saves its settings in
 it.
@@ -82,6 +88,61 @@ mkdir -p ~/linuxcnc/configs
 tar xf lyemna-controller-v*.tar.gz -C ~/linuxcnc/configs
 cd ~/linuxcnc/configs/lyemna-controller && ./install.sh
 ```
+
+### Install by hand, without the script
+
+These are the steps `install.sh` does. Only `apt` needs `sudo`.
+
+1. Get the controller:
+
+   ```bash
+   sudo apt update
+   sudo apt install git
+   git clone https://github.com/lyemna/lyemna-controller.git ~/linuxcnc/configs/lyemna-controller
+   ```
+
+   Without git, download and unpack the release as above, but leave out
+   `&& ./install.sh`.
+
+2. Install the packages it needs. They all come from Debian:
+
+   ```bash
+   sudo apt install --no-install-recommends \
+     python3-pyside6.qtcore python3-pyside6.qtgui python3-pyside6.qtwidgets \
+     python3-pyside6.qtsvg python3-pyside6.qtnetwork python3-pyside6.qtopenglwidgets \
+     python3-pyside6.qtpdf python3-vtk9 python3-numpy python3-serial
+   ```
+
+   | Package | Used for |
+   |---|---|
+   | `python3-pyside6.*` | The screen: windows, icons, 3D area, PDF drawings |
+   | `python3-vtk9` | The 3D view |
+   | `python3-numpy` | Calculations for the toolpath and ncCam |
+   | `python3-serial` | The USB pendant and the ESP32 board |
+
+3. Check that Python finds them. This must print `OK`:
+
+   ```bash
+   /usr/bin/python3 -c "import PySide6.QtSvg, PySide6.QtNetwork, PySide6.QtOpenGLWidgets, PySide6.QtPdf, vtk, numpy, serial; print('OK')"
+   ```
+
+4. Optional: add the simulation to the applications menu. Copy the whole
+   block:
+
+   ```bash
+   mkdir -p ~/.local/share/applications
+   cat > ~/.local/share/applications/lyemna-controller-sim.desktop <<END
+   [Desktop Entry]
+   Type=Application
+   Name=Lyemna Controller (simulation)
+   Comment=CNC controller, simulated machine
+   Exec=linuxcnc $HOME/linuxcnc/configs/lyemna-controller/lyemna_sim.ini
+   Path=$HOME/linuxcnc/configs/lyemna-controller
+   Icon=$HOME/linuxcnc/configs/lyemna-controller/cnc_ui/icons/logo_01.png
+   Terminal=false
+   Categories=Science;Engineering;
+   END
+   ```
 
 ## 3. Try the simulation
 
@@ -165,6 +226,10 @@ overwritten, run `git stash`, `git pull`, then `git stash pop`. Without
 git, don't unpack a new release over the old folder: rename the old one,
 unpack, then copy back your own files.
 
+Installed by hand? Instead of `./install.sh`, repeat steps 2 and 3 of
+[Install by hand](#install-by-hand-without-the-script): a new version may
+need another package.
+
 After an update, try the simulation before the machine.
 
 ## Remove
@@ -180,7 +245,7 @@ and logs are in `~/.config/Lyemna` and `~/.local/state/lyemna`.
 |---|---|
 | `LinuxCNC is not installed` | Do step 1 |
 | `Unable to locate package python3-pyside6…` | This isn't Debian 13, or `sudo apt update` failed |
-| `No module named PySide6…` or `vtk` | Run `./install.sh` again and read its last lines |
+| `No module named PySide6…` or `vtk` | Run `./install.sh` again and read its last lines, or repeat steps 2 and 3 of [Install by hand](#install-by-hand-without-the-script) |
 | The 3D view is empty or black | Update the system. Then try `LYEMNA_VTK_NATIVE=1 linuxcnc lyemna_sim.ini` |
 | LinuxCNC closes at once | Start it from a terminal and read the message; see [Troubleshooting](user/troubleshooting.md) |
 
