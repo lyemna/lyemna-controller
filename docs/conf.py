@@ -13,7 +13,7 @@ from pathlib import Path
 # Read as text: importing the app would need its packages.
 _version = (Path(__file__).resolve().parent.parent / "cnc_ui" / "version.py").read_text(encoding="utf-8")
 
-project = "Lyemna Controller"
+project = "Lyemna CNC Control"
 author = "Lyemna"
 copyright = "2025-2026 Lyemna"  # noqa: A001  # the name Sphinx reads
 release = version = re.search(r'APP_VERSION\s*=\s*"([^"]+)"', _version).group(1)
@@ -26,7 +26,7 @@ exclude_patterns = ["_build", "web-simulator.md", "dev/publishing.md"]
 highlight_language = "none"
 
 html_theme = "sphinx_rtd_theme"
-html_title = "Lyemna Controller"
+html_title = "Lyemna CNC Control"
 html_logo = "../cnc_ui/icons/logo_01.png"
 html_favicon = "../cnc_ui/icons/logo_01.png"
 html_static_path = ["_static"]

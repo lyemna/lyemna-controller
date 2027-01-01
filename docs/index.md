@@ -1,11 +1,11 @@
-# Lyemna Controller
+# Lyemna CNC Control
 
 The Lyemna Controller is a modern screen for machines that run LinuxCNC.
 Home the machine, set the work zero, check a program in 3D and run it. It
 also probes parts, changes tools, draws parts and turns STEP files into
 G-code.
 
-![The Lyemna Controller screen](user/images/layout.png)
+![The controller in simulation: a program in 3D, the jog buttons and the spindle and feed panel](user/images/controller.png)
 
 ## Start here
 

@@ -7,7 +7,8 @@
 
 Each page is built on its own and grabbed offscreen (the whole main window
 can't be: its VTK 3D view crashes without a screen). The
-window overview (layout.png) is drawn, not grabbed. Images are at most
+window overview (layout.png) is drawn, not grabbed, and the website's
+controller.png is taken by hand from the running simulation. Images are at most
 _MAX_WIDTH px wide so the Help page shows them without scrolling sideways;
 the same files are used by the repository and the website.
 
