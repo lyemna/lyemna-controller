@@ -52,7 +52,7 @@ same model the main 3D view can show later (phase 3).
 
 ## The profile
 
-```json
+```text
 {
   "version": 1,
   "name": "Lyemna R1325",

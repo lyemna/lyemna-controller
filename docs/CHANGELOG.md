@@ -6,8 +6,9 @@ Newest first. Versions come from `cnc_ui/version.py`.
 
 - **Install by hand.** The installation guide also gives every command, for
   those who prefer not to run `install.sh`.
-- **Documentation website.** `docs/index.md` (home page) and
-  `docs/_config.yml` (title, theme) let GitHub Pages publish the docs folder.
+- **Documentation website.** The docs folder becomes a website with a menu
+  on the left and a search (Sphinx, Read the Docs theme), published by
+  GitHub at each change.
 - **3D design is built in (CAD Kernel 0.65.0).** The CAD Kernel is part of
   the controller: nothing to install or enable, and it isn't listed in
   Settings › Plugins. Its CAD engine (about 1 GB) is still installed once

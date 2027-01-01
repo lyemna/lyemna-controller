@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* Copyright (C) 2025-2026 Lyemna (https://lyemna.com), author Mohamed Bakhouche */
+.wy-side-nav-search > a img.logo { width: 72px; }
+/* Long table cells wrap instead of scrolling sideways. */
+.wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }

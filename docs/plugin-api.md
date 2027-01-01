@@ -154,7 +154,7 @@ context.add_problem_rule(
 context.logger.error("probe_serial: timeout on /dev/ttyUSB0")   # now explained
 ```
 
-See [docs/dev/logs-and-reports.md](dev/logs-and-reports.md#plug-in-a-problem).
+See [docs/dev/logs-and-reports.md](dev/logs-and-reports.md#plug-in-a-problem-a-plugin).
 
 ## context.machine
 

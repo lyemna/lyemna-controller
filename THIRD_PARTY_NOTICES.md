@@ -21,6 +21,13 @@ below, which stays under its own license.
 | Python | Runtime | PSF License |
 | pyserial | `pendant.py`, `esp32_io.py` serial links | BSD-3-Clause |
 
+## Used to build the documentation website (not part of the controller)
+
+| Software | License |
+|---|---|
+| Sphinx | BSD-2-Clause |
+| MyST-Parser, Sphinx Read the Docs theme | MIT |
+
 ## Built into the ESP32 firmware (`firmware/esp32_io`)
 
 | Software | License |

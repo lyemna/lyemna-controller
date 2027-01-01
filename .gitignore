@@ -71,3 +71,7 @@ firmware/*/.pio/
 
 # Machine configurations written by the setup wizard (per user, not shipped).
 machines/
+
+# The documentation website, built on your computer
+docs/_build/
+_site/

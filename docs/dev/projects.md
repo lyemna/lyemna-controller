@@ -18,7 +18,7 @@ make, open and find them. ncCam shows the same top bar strip.
 
 ## The format (`.lyp`)
 
-```json
+```text
 {
  "format": "lyemna-project", "version": 1, "kind": "part",
  "name": "Mounting Bracket", "description": "...",

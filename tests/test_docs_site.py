@@ -28,6 +28,14 @@ class DocsSiteTest(unittest.TestCase):
                     self.assertIn(DOCS, target.parents)
 
 
+    def test_every_page_is_in_the_menu(self):
+        home = (DOCS / "index.md").read_text(encoding="utf-8")
+        menu = "\n".join(re.findall(r"```\{toctree\}\n(.+?)```", home, re.S))
+        pages = set(re.findall(r"(?m)^(?:.*<)?([\w/-]+)>?$", menu))
+        wanted = {p.relative_to(DOCS).with_suffix("").as_posix()
+                  for p in [*DOCS.glob("*.md"), *(DOCS / "user").glob("*.md")]}
+        self.assertEqual(wanted - pages, {"index", "web-simulator"})
+
     def test_manual_install_matches_the_script(self):
         script = (DOCS.parent / "install.sh").read_text(encoding="utf-8")
         guide = (DOCS / "INSTALL.md").read_text(encoding="utf-8")

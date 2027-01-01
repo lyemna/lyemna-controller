@@ -1,0 +1,58 @@
+# The documentation website, built from docs/ with Debian's Sphinx.
+# Needs Settings > Pages > Source: GitHub Actions.
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "cnc_ui/version.py", "cnc_ui/icons/logo_01.png", ".github/workflows/docs.yml"]
+  pull_request:
+    paths: ["docs/**", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      # debian:trixie, 2026-12-20 (the same as in ci.yml)
+      image: debian:trixie@sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install Debian packages
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            ca-certificates git python3-sphinx python3-myst-parser python3-sphinx-rtd-theme
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the site (a broken link stops it)
+        run: python3 -m sphinx -W --keep-going docs _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
